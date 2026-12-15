@@ -424,12 +424,6 @@
 
       this.listGridEl.innerHTML =
         '<div class="ws-table">' +
-          '<div class="ws-table__head">' +
-            '<span>작업영역</span>' +
-            '<span class="ws-table__date-col">생성일</span>' +
-            '<span class="ws-table__arrow-col" aria-hidden="true"></span>' +
-            '<span class="ws-card__action-col" aria-hidden="true"></span>' +
-          '</div>' +
           visible
             .map((ws) => {
               const d = new Date(ws.createdAt);
@@ -439,7 +433,9 @@
               return (
                 '<div class="ws-card" role="button" tabindex="0" data-ws-id="' + ws.id + '">' +
                   '<span class="ws-card__name-col">' +
-                    '<i class="fa-solid fa-folder ws-card__icon" aria-hidden="true"></i>' +
+                    '<span class="ws-card__icon-tile">' +
+                      '<i class="fa-solid fa-folder ws-card__icon" aria-hidden="true"></i>' +
+                    '</span>' +
                     '<span class="ws-card__name">' + escapeHtml(ws.name) + '</span>' +
                   '</span>' +
                   '<span class="ws-card__date-col">' + date + '</span>' +

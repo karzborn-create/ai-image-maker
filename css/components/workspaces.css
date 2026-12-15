@@ -99,49 +99,38 @@
   gap: var(--spacing-sm);
 }
 
-/* ---------- 작업영역 표(table) 형식 리스트 ---------- */
+/* ---------- 작업영역 카드 형식 리스트 ---------- */
 
 .ws-table {
-  border: 1px solid var(--color-border);
-  overflow: hidden;
-  background: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
 }
 
-/* 헤더/행 공통 컬럼 그리드: 이름(넓게) | 생성일 | 진입 화살표 | 이름변경·삭제 */
-.ws-table__head,
+/* 행 컬럼 그리드: 이름(넓게) | 생성일 | 진입 화살표 | 이름변경·삭제 */
 .ws-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 150px 36px 72px;
   align-items: center;
   gap: var(--spacing-md);
   width: 100%;
-}
-
-.ws-table__head {
-  padding: 10px var(--spacing-lg);
-  background: var(--color-surface-elevated);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--color-text-secondary);
-}
-
-.ws-card {
   padding: 12px var(--spacing-lg);
-  border: none;
-  border-top: 1px solid var(--color-border);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
   background: var(--color-surface);
   text-align: left;
   cursor: pointer;
-  transition: background var(--transition-fast);
+  transition: background var(--transition-fast), border-color var(--transition-fast);
 }
 
 .ws-card:hover {
   background: var(--color-surface-elevated);
+  border-color: var(--color-surface-pressed);
 }
 
 .ws-card:focus-visible {
   outline: 2px solid var(--color-text-tertiary);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 
 /* 이름 변경 · 삭제 버튼 영역 (행 호버 시 표시) */
@@ -186,44 +175,65 @@
 .ws-card__name-col {
   display: flex;
   align-items: center;
-  gap: var(--spacing-sm);
+  gap: var(--spacing-md);
   min-width: 0;
 }
 
-.ws-card__icon {
-  font-size: 16px;
-  color: var(--color-text-secondary);
+.ws-card__icon-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
   flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-elevated);
+  transition: background var(--transition-fast);
+}
+
+.ws-card:hover .ws-card__icon-tile {
+  background: var(--color-surface-pressed);
+}
+
+.ws-card__icon {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.ws-card:hover .ws-card__icon {
+  color: var(--color-text);
 }
 
 .ws-card__name {
   min-width: 0;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
   color: var(--color-text);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.ws-card__date-col,
-.ws-table__date-col {
-  text-align: right;
-  white-space: nowrap;
-}
-
 .ws-card__date-col {
-  font-size: 13px;
-  color: var(--color-text-tertiary);
+  justify-self: end;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--color-surface-elevated);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  transition: background var(--transition-fast);
 }
 
-.ws-card__arrow-col,
-.ws-table__arrow-col {
-  display: flex;
-  justify-content: flex-end;
+.ws-card:hover .ws-card__date-col {
+  background: var(--color-surface-pressed);
 }
 
 .ws-card__arrow-col {
+  display: flex;
+  justify-content: flex-end;
   color: var(--color-text-tertiary);
   font-size: 13px;
   transition: color var(--transition-fast), transform var(--transition-fast);
