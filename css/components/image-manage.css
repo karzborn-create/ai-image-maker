@@ -1,0 +1,204 @@
+/* ============================================================
+   AI Image Maker — ImageManage 컴포넌트 스타일 ([이미지 관리] 화면)
+   전체 이미지 그리드 · 카드 · 드래그바 · 라이트박스 탐색
+   ============================================================ */
+
+/* 마운트 영역 (높이 체인: 화면 → 마운트 → 루트 → 그리드) */
+.im-manage-mount {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.im-manage-root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  flex: 1;
+  min-height: 0;
+}
+
+/* 상단 헤더 (제목 + 개수 + 드래그바) */
+.im-manage-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex-shrink: 0;
+}
+
+.im-manage-title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.im-manage-title i {
+  color: var(--color-text-tertiary);
+  font-size: 15px;
+}
+
+.im-manage-count {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+}
+
+.im-manage-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-left: auto;
+  color: var(--color-text-tertiary);
+}
+
+.im-manage-size {
+  width: 140px;
+  accent-color: var(--color-text);
+  cursor: pointer;
+}
+
+/* 전체 이미지 그리드 */
+.im-manage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--thumb-size, 200px), 1fr));
+  grid-auto-rows: calc(var(--thumb-size, 200px) * 4 / 3);
+  gap: var(--spacing-md);
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  align-content: start;
+
+  /* 모바일(iOS) 스타일 스크롤바 */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+.im-manage-grid::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.im-manage-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.im-manage-grid::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+}
+
+.im-manage-grid::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.im-manage-card {
+  position: relative;
+  height: 100%;
+  margin: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+
+.im-manage-card:hover {
+  border-color: var(--color-text-tertiary);
+}
+
+.im-manage-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 카드 하단 정보 (작업영역 · 탭명 / 날짜) */
+.im-manage-card__meta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 10px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+  color: #fff;
+  font-size: 11px;
+}
+
+.im-manage-card__ws {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.im-manage-card__date {
+  font-size: 10px;
+  opacity: 0.8;
+}
+
+/* 다운로드됨 배지 */
+.im-manage-card__downloaded {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #30d158;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 빈 상태 */
+.im-manage-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--color-text-tertiary);
+}
+
+/* 더 보기 버튼 (30장씩 증분 로딩) */
+.im-manage-more {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.im-manage-more:hover {
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+}
+
+/* 라이트박스 정보 패널의 작업영역/탭/날짜 줄 */
+.im-lightbox__meta {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}

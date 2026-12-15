@@ -1,0 +1,50 @@
+/* ============================================================
+   러비니 어드민 — 전용 테마 (라임 accent 토큰)
+   기본 UI 색상은 theme.css · themes/light.css 토큰을 그대로 사용하고,
+   핵심 수치(KPI) · 강조 요소 전용으로 라임 계열 accent만 별도 관리합니다.
+   ============================================================ */
+
+:root {
+  /* 라임 accent (다크 기본) — 형광감을 줄인 톤 */
+  --admin-accent: #a3d95c;                            /* 강조 텍스트 · 수치 */
+  --admin-accent-strong: #8ec93f;                     /* 호버 · 진한 강조 */
+  --admin-accent-soft: rgba(163, 217, 92, 0.12);      /* 강조 배경 */
+  --admin-accent-border: rgba(163, 217, 92, 0.32);    /* 강조 테두리 */
+  --admin-accent-solid: #a3d95c;                      /* 강조 채움 */
+  --admin-accent-on-solid: #101a06;                   /* 강조 채움 위 텍스트 */
+
+  /* 이슈 상태 (다크 기본) — 은은한 톤 */
+  --admin-status-open: #e8a76a;
+  --admin-status-open-soft: rgba(232, 167, 106, 0.14);
+  --admin-status-open-border: rgba(232, 167, 106, 0.3);
+  --admin-status-progress: #7cb8f0;
+  --admin-status-progress-soft: rgba(124, 184, 240, 0.14);
+  --admin-status-progress-border: rgba(124, 184, 240, 0.3);
+  --admin-status-done: var(--admin-accent);
+  --admin-status-done-soft: var(--admin-accent-soft);
+  --admin-status-done-border: var(--admin-accent-border);
+
+  /* 발주서 표 — 상품 블록별 교차 행 배경 (옅은 라임 틴트) */
+  --admin-row-stripe: rgba(163, 217, 92, 0.075);
+}
+
+html[data-theme="light"] {
+  /* 라이트에서는 대비 확보를 위해 더 어두운 라임 사용 */
+  --admin-accent: #4d7c0f;
+  --admin-accent-strong: #3f6212;
+  --admin-accent-soft: rgba(132, 204, 22, 0.14);
+  --admin-accent-border: rgba(132, 204, 22, 0.42);
+  --admin-accent-solid: #84cc16;
+  --admin-accent-on-solid: #17250a;
+
+  /* 이슈 상태 (라이트) — 대비 확보를 위한 어두운 톤 */
+  --admin-status-open: #b45309;
+  --admin-status-open-soft: rgba(180, 83, 9, 0.1);
+  --admin-status-open-border: rgba(180, 83, 9, 0.26);
+  --admin-status-progress: #1d6fb8;
+  --admin-status-progress-soft: rgba(29, 111, 184, 0.1);
+  --admin-status-progress-border: rgba(29, 111, 184, 0.26);
+
+  /* 발주서 표 — 상품 블록별 교차 행 배경 (연한 라임 틴트) */
+  --admin-row-stripe: rgba(132, 204, 22, 0.12);
+}

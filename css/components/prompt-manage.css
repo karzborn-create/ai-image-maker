@@ -1,0 +1,634 @@
+/* ============================================================
+   AI Image Maker — PromptManage 컴포넌트 스타일 ([프롬프트 관리] 화면)
+   폴더 그리드 · 폴더 카드 · 인라인 이름 편집
+   ============================================================ */
+
+/* 마운트 영역 (높이 체인: 화면 → 마운트 → 루트 → 리스트) */
+.pm-mount {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.pm-root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  flex: 1;
+  min-height: 0;
+}
+
+/* 상단 헤더 (제목 + 폴더 생성 버튼) */
+.pm-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex-shrink: 0;
+}
+
+.pm-title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.pm-title i {
+  color: var(--color-text-tertiary);
+  font-size: 15px;
+}
+
+.pm-create {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-left: auto;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.pm-create:hover {
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+}
+
+.pm-create i {
+  font-size: 12px;
+}
+
+/* 빈 상태 */
+.pm-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--color-text-tertiary);
+}
+
+/* 폴더 그리드 */
+.pm-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--spacing-md);
+  align-content: start;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+
+  /* 모바일(iOS) 스타일 스크롤바 */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+.pm-list::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.pm-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.pm-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+}
+
+.pm-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* 폴더 카드 */
+.pm-folder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-xl) var(--spacing-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.pm-folder:hover {
+  background: var(--color-surface-elevated);
+}
+
+.pm-folder.is-editing {
+  cursor: text;
+}
+
+.pm-folder__icon {
+  font-size: 36px;
+  color: var(--color-text-secondary);
+}
+
+.pm-folder__name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+/* 인라인 이름 편집 input */
+.pm-folder__input {
+  width: 100%;
+  padding: 6px 10px;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 13px;
+  text-align: center;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.pm-folder__input:focus {
+  border-color: var(--color-text-tertiary);
+}
+
+/* ============================================================
+   폴더 상세 뷰 (4:6 분할)
+   ============================================================ */
+
+/* 상세 뷰 컨테이너 */
+.pm-detail-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  flex: 1;
+  min-height: 0;
+}
+
+/* 상세 뷰 헤더 (뒤로가기 + 폴더명 + 프롬프트 생성) */
+.pm-detail-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex-shrink: 0;
+}
+
+.pm-back {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.pm-back:hover {
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+}
+
+.pm-detail-title {
+  font-size: 18px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pm-create-prompt {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-left: auto;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.pm-create-prompt:hover {
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+}
+
+.pm-create-prompt i {
+  font-size: 12px;
+}
+
+/* 4:6 분할 본문 */
+.pm-detail {
+  display: grid;
+  grid-template-columns: 4fr 6fr;
+  gap: var(--spacing-xl);
+  flex: 1;
+  min-height: 0;
+}
+
+/* 좌측 미리보기 */
+.pm-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.pm-preview__placeholder {
+  margin: auto;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--color-text-tertiary);
+}
+
+.pm-preview__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+  width: 100%;
+}
+
+.pm-preview__img {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-elevated);
+}
+
+.pm-preview__title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.pm-preview__text {
+  width: 100%;
+  padding: var(--spacing-md);
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--color-text-secondary);
+}
+
+/* 우측 프롬프트 카드 리스트 */
+.pm-prompts-wrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.pm-prompts-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--color-text-tertiary);
+}
+
+.pm-prompts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--spacing-md);
+  align-content: start;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+
+  /* 모바일(iOS) 스타일 스크롤바 */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+.pm-prompts::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.pm-prompts::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.pm-prompts::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+}
+
+.pm-prompts::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.pm-prompt-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.pm-prompt-card:hover {
+  background: var(--color-surface-elevated);
+}
+
+.pm-prompt-card.is-active {
+  background: var(--color-surface-elevated);
+  border-color: var(--color-text-tertiary);
+}
+
+.pm-prompt-card__thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: var(--color-surface-elevated);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.pm-prompt-card__thumb-ph {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+/* 썸네일 없는 프롬프트 — 썸네일 대신 "공용" 표시 */
+.pm-prompt-card__thumb-none {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-tertiary);
+}
+
+.pm-prompt-card__title {
+  padding: 0 4px 2px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 카드 hover 시 표시되는 수정/삭제 버튼 */
+.pm-prompt-card__actions {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.pm-prompt-card:hover .pm-prompt-card__actions,
+.pm-prompt-card:focus-within .pm-prompt-card__actions {
+  opacity: 1;
+}
+
+.pm-prompt-card__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 11px;
+  transition: background var(--transition-fast);
+}
+
+.pm-prompt-card__btn:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.pm-prompt-card__delete:hover {
+  background: #d70015;
+}
+
+/* ============================================================
+   프롬프트 생성 모달
+   ============================================================ */
+
+.pm-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.pm-modal__dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  width: 680px;
+  aspect-ratio: 4 / 3;
+  max-width: calc(100vw - var(--spacing-xl) * 2);
+  max-height: calc(100vh - var(--spacing-xl) * 2);
+  overflow-y: auto;
+  padding: var(--spacing-xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.pm-modal__dialog h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* 본문 (왼쪽 썸네일 | 오른쪽 입력) */
+.pm-modal__body {
+  display: flex;
+  gap: var(--spacing-lg);
+  flex: 1;
+  min-height: 0;
+}
+
+/* 하단 행 (이미지 선택 버튼 + 취소/저장) */
+.pm-modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  flex-shrink: 0;
+}
+
+/* 왼쪽 — 썸네일 업로드 영역 */
+.pm-modal__thumb {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  flex: 1;
+  min-height: 0;
+}
+
+.pm-modal__thumb-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: 3 / 4;
+  background: var(--color-surface-elevated);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+/* 오른쪽 — 입력 필드 */
+.pm-modal__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  flex: 1;
+  min-height: 0;
+}
+
+.pm-modal__thumb-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+}
+
+.pm-modal__thumb-empty i {
+  font-size: 28px;
+}
+
+.pm-modal__thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pm-modal__thumb-select {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-elevated);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.pm-modal__thumb-select:hover {
+  background: var(--color-surface-pressed);
+  color: var(--color-text);
+}
+
+/* 입력 필드 */
+.pm-modal__title,
+.pm-modal__prompt {
+  padding: 10px var(--spacing-md);
+  background: var(--color-surface-elevated);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.pm-modal__title:focus,
+.pm-modal__prompt:focus {
+  border-color: var(--color-text-tertiary);
+}
+
+.pm-modal__prompt {
+  flex: 1;
+  min-height: 0;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+/* 액션 버튼 */
+.pm-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+}
+
+.pm-modal__actions button {
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  transition: opacity var(--transition-fast), color var(--transition-fast);
+}
+
+.pm-modal__cancel {
+  background: var(--color-surface-elevated);
+  color: var(--color-text-secondary);
+}
+
+.pm-modal__cancel:hover {
+  color: var(--color-text);
+}
+
+.pm-modal__save {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.pm-modal__save:hover {
+  opacity: 0.85;
+}

@@ -1,0 +1,23 @@
+/* ============================================================
+   AI Image Maker — 라이트 테마
+   <html data-theme="light"> 일 때 적용되는 디자인 토큰 오버라이드
+   기본 테마(다크)는 theme.css에서 관리합니다.
+   ============================================================ */
+
+html[data-theme="light"] {
+  /* 색상 (무채색 톤) */
+  --color-bg: #f2f2f7;               /* 앱 배경 */
+  --color-surface: #ffffff;          /* 사이드바 등 기본 표면 */
+  --color-surface-elevated: #f2f2f7; /* 호버 등 올라간 표면 */
+  --color-surface-pressed: #e5e5ea;  /* 활성(눌린) 표면 */
+  --color-border: #d1d1d6;           /* 구분선 */
+
+  /* 텍스트 */
+  --color-text: #1c1c1e;
+  --color-text-secondary: #6e6e73;
+  --color-text-tertiary: #98989d;
+
+  /* 스크롤바 */
+  --color-scrollbar: rgba(0, 0, 0, 0.25);
+  --color-scrollbar-hover: rgba(0, 0, 0, 0.45);
+}

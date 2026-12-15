@@ -1,0 +1,132 @@
+/* ============================================================
+   AI Image Maker — 공통 기반 스타일 (리셋 · 앱 레이아웃)
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* ============================================================
+   앱 레이아웃
+   ============================================================ */
+
+#app {
+  min-height: 100vh;
+}
+
+/* 콘텐츠 영역 — 사이드바 폭만큼 우측으로 밀림 */
+.content {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin-left: var(--sidebar-width);
+  padding: var(--spacing-xl);
+  transition: margin-left var(--transition-base);
+}
+
+body.sidebar-collapsed .content {
+  margin-left: var(--sidebar-width-collapsed);
+}
+
+/* ============================================================
+   화면 (스크린) 표시/숨김
+   ============================================================ */
+
+.screen {
+  display: none;
+}
+
+.screen.is-active {
+  display: block;
+}
+
+/* [이미지 제작] 화면 — 세로형 앱 레이아웃 */
+#screen-image-maker.is-active {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+/* 작업영역 목록 화면 — 세로형 앱 레이아웃 */
+#screen-workspaces.is-active {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+/* [이미지 관리] 화면 — 세로형 앱 레이아웃 */
+#screen-image-manage.is-active {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+/* [프롬프트 관리] 화면 — 세로형 앱 레이아웃 */
+#screen-prompt-manage.is-active {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+/* [프롬프트 대량요청] 화면 — 세로형 앱 레이아웃 */
+#screen-prompt-batch.is-active {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+/* [에셋] 화면 — 세로형 앱 레이아웃 */
+#screen-assets.is-active {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+[hidden] {
+  display: none !important;
+}

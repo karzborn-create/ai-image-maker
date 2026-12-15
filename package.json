@@ -1,0 +1,55 @@
+{
+  "name": "ai-image-maker",
+  "version": "1.0.0",
+  "description": "AI 의류 쇼핑몰 이미지 제작 · 관리 데스크톱 앱",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "publish": "electron-builder --publish always",
+    "release:win": "electron-builder --publish always --win"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1122.0",
+    "electron-updater": "^6.8.9"
+  },
+  "build": {
+    "appId": "com.aiimagemaker.app",
+    "productName": "AI Image Maker",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "css/**/*",
+      "js/**/*",
+      "assets/**/*",
+      "luvini-admin/**/*",
+      "cloudflare-worker/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "karzborn-create",
+      "repo": "ai-image-maker",
+      "releaseType": "release"
+    }
+  }
+}

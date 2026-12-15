@@ -1,0 +1,221 @@
+/* ============================================================
+   AI Image Maker — StorageManage 컴포넌트 스타일 (저장공간 관리)
+   이미지 관리 헤더의 [저장공간] 버튼 + 점검/정리 팝업
+   ============================================================ */
+
+/* 이미지 관리 헤더 툴바 버튼 */
+.im-manage-storage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+
+.im-manage-storage:hover {
+  background: var(--color-surface-pressed);
+  color: var(--color-text);
+}
+
+/* ---------- 팝업 ---------- */
+
+.sm-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.sm-modal__dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  width: min(560px, calc(100vw - 48px));
+  max-height: min(80vh, 720px);
+  padding: var(--spacing-xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.sm-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.sm-modal__header h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.sm-modal__header h2 i {
+  color: var(--color-text-tertiary);
+  font-size: 14px;
+}
+
+.sm-modal__close {
+  color: var(--color-text-tertiary);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.sm-modal__close:hover {
+  color: var(--color-text);
+}
+
+/* 요약 3칸 */
+.sm-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-sm);
+}
+
+.sm-summary__item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: var(--spacing-md);
+  background: var(--color-surface-elevated);
+  border-radius: var(--radius-md);
+}
+
+.sm-summary__label {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+}
+
+.sm-summary__item strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sm-summary__item--warn strong {
+  color: #ff9f0a;
+}
+
+.sm-hint {
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--color-text-tertiary);
+}
+
+/* 미참조 항목 목록 */
+.sm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+.sm-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sm-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sm-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+}
+
+.sm-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: 6px 10px;
+  background: var(--color-surface-elevated);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+}
+
+.sm-item__key {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-secondary);
+}
+
+.sm-item__size {
+  flex-shrink: 0;
+  color: var(--color-text-tertiary);
+}
+
+.sm-item--more {
+  justify-content: center;
+  color: var(--color-text-tertiary);
+}
+
+.sm-empty {
+  padding: var(--spacing-lg) 0;
+  font-size: 12px;
+  text-align: center;
+  color: var(--color-text-tertiary);
+}
+
+.sm-status {
+  min-height: 15px;
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+}
+
+/* 하단 버튼 */
+.sm-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+}
+
+.sm-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: var(--color-surface-elevated);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.sm-btn:hover {
+  color: var(--color-text);
+}
+
+.sm-btn--danger {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.sm-btn--danger:hover {
+  color: var(--color-bg);
+  opacity: 0.85;
+}
+
+.sm-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

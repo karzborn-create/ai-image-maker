@@ -1,0 +1,591 @@
+/* ============================================================
+   AI Image Maker — AssetManager 컴포넌트 스타일 ([에셋] 화면)
+   폴더/에셋 그리드 · 카드 hover 액션 · 에셋 추가/수정 모달
+   ============================================================ */
+
+/* 마운트 영역 (높이 체인: 화면 → 마운트 → 루트 → 그리드) */
+.as-mount {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.as-root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  flex: 1;
+  min-height: 0;
+}
+
+/* ---------- 상단 헤더 ---------- */
+.as-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex-shrink: 0;
+}
+
+.as-back {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.as-back:hover {
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+}
+
+.as-title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-width: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.as-title__icon {
+  color: var(--color-text-tertiary);
+  font-size: 15px;
+}
+
+.as-title__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.as-count {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+}
+
+/* ---------- 검색 바 (에셋 이름 검색 — 화면/픽커 공용) ---------- */
+.as-searchbar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex-shrink: 0;
+  padding: 8px var(--spacing-md);
+  background: var(--color-surface-elevated);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--color-text-tertiary);
+  transition: border-color var(--transition-fast);
+}
+
+.as-searchbar:focus-within {
+  border-color: var(--color-text-tertiary);
+}
+
+.as-searchbar i {
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.as-searchbar__input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.as-searchbar__input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+/* ---------- 헤더 우측 버튼 모음 ---------- */
+.as-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.as-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.as-btn:hover {
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+}
+
+.as-btn i {
+  font-size: 12px;
+}
+
+.as-btn.is-on {
+  background: var(--color-surface-pressed);
+  color: var(--color-text);
+}
+
+/* 에셋 추가 — 강조 버튼 */
+.as-btn--primary {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+.as-btn--primary:hover {
+  opacity: 0.85;
+  color: var(--color-bg);
+}
+
+/* ---------- 빈 상태 ---------- */
+.as-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 0;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--color-text-tertiary);
+}
+
+/* ---------- 폴더/에셋 그리드 ---------- */
+.as-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-auto-rows: 200px;
+  gap: var(--spacing-md);
+  align-content: start;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+
+  /* 모바일(iOS) 스타일 스크롤바 */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+.as-grid::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.as-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.as-grid::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+}
+
+.as-grid::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* ---------- 폴더 카드 ---------- */
+.as-folder {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  height: 100%;
+  padding: var(--spacing-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  text-align: center;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.as-folder:hover {
+  background: var(--color-surface-elevated);
+  border-color: var(--color-text-tertiary);
+}
+
+.as-folder.is-editing {
+  cursor: text;
+}
+
+.as-folder__icon {
+  font-size: 34px;
+  color: var(--color-text-secondary);
+}
+
+.as-folder__name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.as-folder__count {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+}
+
+/* 폴더 이름 인라인 편집 input */
+.as-folder__input {
+  width: 100%;
+  padding: 6px 10px;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 13px;
+  text-align: center;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.as-folder__input:focus {
+  border-color: var(--color-text-tertiary);
+}
+
+/* 폴더 카드 hover 액션 (이름 변경/삭제) */
+.as-folder__hover {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.as-folder:hover .as-folder__hover,
+.as-folder:focus-within .as-folder__hover {
+  opacity: 1;
+}
+
+/* ---------- 에셋 카드 ---------- */
+.as-asset {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  transition: border-color var(--transition-fast);
+}
+
+.as-asset:hover {
+  border-color: var(--color-text-tertiary);
+}
+
+.as-asset__thumb {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: var(--color-surface-elevated);
+}
+
+.as-asset__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.as-asset__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 6px 8px;
+  background: var(--color-surface);
+}
+
+.as-asset__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.as-asset__path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+}
+
+/* 즐겨찾기 버튼 (항상 표시) */
+.as-asset__fav {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-size: 11px;
+  transition: background var(--transition-fast);
+}
+
+.as-asset__fav:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.as-asset__fav.is-on {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+/* 에셋 카드 hover 액션 (수정/삭제) */
+.as-asset__actions {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 2;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.as-asset:hover .as-asset__actions,
+.as-asset:focus-within .as-asset__actions {
+  opacity: 1;
+}
+
+/* 작은 원형 아이콘 버튼 공통 */
+.as-folder__btn,
+.as-asset__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 11px;
+  transition: background var(--transition-fast);
+}
+
+.as-folder__btn:hover,
+.as-asset__btn:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.as-folder__delete:hover,
+.as-asset__delete:hover {
+  background: #d70015;
+}
+
+/* ============================================================
+   에셋 추가/수정 모달
+   ============================================================ */
+
+.as-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.as-modal__dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  width: 620px;
+  max-width: calc(100vw - var(--spacing-xl) * 2);
+  max-height: calc(100vh - var(--spacing-xl) * 2);
+  overflow-y: auto;
+  padding: var(--spacing-xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.as-modal__title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* 본문 (왼쪽 이미지 선택 | 오른쪽 이름 입력) */
+.as-modal__body {
+  display: flex;
+  gap: var(--spacing-xl);
+}
+
+.as-modal__thumb {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  flex-shrink: 0;
+}
+
+.as-modal__thumb-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 240px;
+  aspect-ratio: 1;
+  background: var(--color-surface-elevated);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.as-modal__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+}
+
+.as-modal__empty i {
+  font-size: 28px;
+}
+
+.as-modal__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.as-modal__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  flex: 1;
+  min-width: 0;
+}
+
+.as-modal__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.as-modal__field-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.as-modal__name {
+  padding: 10px var(--spacing-md);
+  background: var(--color-surface-elevated);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.as-modal__name:focus {
+  border-color: var(--color-text-tertiary);
+}
+
+.as-modal__hint {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--color-text-tertiary);
+}
+
+/* 하단 행 (이미지 선택 버튼 + 취소/저장) */
+.as-modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.as-modal__select {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-elevated);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.as-modal__select:hover {
+  background: var(--color-surface-pressed);
+  color: var(--color-text);
+}
+
+.as-modal__actions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.as-modal__actions button {
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  transition: opacity var(--transition-fast), color var(--transition-fast);
+}
+
+.as-modal__cancel {
+  background: var(--color-surface-elevated);
+  color: var(--color-text-secondary);
+}
+
+.as-modal__cancel:hover {
+  color: var(--color-text);
+}
+
+.as-modal__save {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.as-modal__save:hover {
+  opacity: 0.85;
+}
+
+
+

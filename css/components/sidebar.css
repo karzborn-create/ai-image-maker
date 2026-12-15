@@ -1,0 +1,451 @@
+/* ============================================================
+   AI Image Maker — Sidebar 컴포넌트
+   ============================================================ */
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-width);
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  transition: width var(--transition-base);
+}
+
+/* ---------- 헤더 ---------- */
+
+.sidebar__header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  height: 64px;
+  padding: 0 var(--spacing-lg);
+  flex-shrink: 0;
+}
+
+.sidebar__logo {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+}
+
+.sidebar__logo-icon {
+  font-size: 20px;
+  color: var(--color-text);
+  flex-shrink: 0;
+}
+
+.sidebar__title {
+  margin-left: var(--spacing-md);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: opacity var(--transition-fast);
+}
+
+.sidebar__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  font-size: 16px;
+  flex-shrink: 0;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.sidebar__toggle:hover {
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+}
+
+/* ---------- 네비게이션 메뉴 ---------- */
+
+.sidebar__nav {
+  flex: 1;
+  padding: var(--spacing-sm) var(--spacing-md);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sidebar__menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.sidebar__menu-item {
+  display: flex;
+  align-items: center;
+  padding: 10px var(--spacing-md);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.sidebar__menu-item i {
+  width: 20px;
+  text-align: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.sidebar__menu-item:hover {
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+}
+
+.sidebar__menu-item.is-active {
+  background: var(--color-surface-pressed);
+  color: var(--color-text);
+}
+
+.sidebar__menu-label {
+  margin-left: var(--spacing-md);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity var(--transition-fast);
+}
+
+/* ---------- 작업영역 검색 & 리스트 ---------- */
+
+.sidebar__search {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin: 0 var(--spacing-md) var(--spacing-sm);
+  padding: 8px var(--spacing-md);
+  background: var(--color-surface-elevated);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--color-text-tertiary);
+}
+
+.sidebar__search i {
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.sidebar__search input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.sidebar__search input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.sidebar__ws-label {
+  margin: var(--spacing-md) var(--spacing-md) var(--spacing-xs);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+.sidebar__ws-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: 0 var(--spacing-md) var(--spacing-md);
+}
+
+.sidebar__ws-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: 8px var(--spacing-md);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.sidebar__ws-item:hover {
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+}
+
+.sidebar__ws-item.is-active {
+  background: var(--color-surface-pressed);
+  color: var(--color-text);
+}
+
+.sidebar__ws-item i {
+  width: 16px;
+  text-align: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  color: var(--color-text-tertiary);
+}
+
+.sidebar__ws-item.is-active i {
+  color: var(--color-text);
+}
+
+.sidebar__ws-empty {
+  padding: 8px var(--spacing-md);
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+}
+
+.sidebar__ws-more {
+  padding: 8px var(--spacing-md);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.sidebar__ws-more:hover {
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+}
+
+.sidebar__ws-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- 푸터 (테마 전환) ---------- */
+
+.sidebar__footer {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-top: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.sidebar__theme-toggle {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 10px var(--spacing-md);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.sidebar__theme-toggle i {
+  width: 20px;
+  text-align: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.sidebar__theme-toggle:hover {
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+}
+
+.sidebar__theme-label {
+  margin-left: var(--spacing-md);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity var(--transition-fast);
+}
+
+body.sidebar-collapsed .sidebar__theme-label {
+  width: 0;
+  margin-left: 0;
+  opacity: 0;
+}
+
+body.sidebar-collapsed .sidebar__search,
+body.sidebar-collapsed .sidebar__ws-label,
+body.sidebar-collapsed .sidebar__ws-list {
+  display: none;
+}
+
+/* ============================================================
+   접힘 상태
+   ============================================================ */
+
+body.sidebar-collapsed .sidebar {
+  width: var(--sidebar-width-collapsed);
+}
+
+body.sidebar-collapsed .sidebar__header {
+  padding: 0 var(--spacing-md);
+}
+
+body.sidebar-collapsed .sidebar__title,
+body.sidebar-collapsed .sidebar__menu-label {
+  width: 0;
+  margin-left: 0;
+  opacity: 0;
+}
+
+/* ============================================================
+   작업영역 리스트 — 스크롤바(webkit) · 삭제 버튼 · 추가 로드
+   ============================================================ */
+
+.sidebar__nav {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-scrollbar) transparent;
+}
+
+.sidebar__nav::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.sidebar__nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar__nav::-webkit-scrollbar-thumb {
+  background: var(--color-scrollbar);
+  border-radius: 999px;
+}
+
+.sidebar__nav::-webkit-scrollbar-thumb:hover {
+  background: var(--color-scrollbar-hover);
+}
+
+.sidebar__nav::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* 작업영역 삭제 버튼 (항목 호버 시 표시) */
+.sidebar__ws-del {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-tertiary);
+  opacity: 0;
+  flex-shrink: 0;
+  transition: opacity var(--transition-fast), color var(--transition-fast);
+}
+
+.sidebar__ws-item:hover .sidebar__ws-del,
+.sidebar__ws-del:focus-visible {
+  opacity: 1;
+}
+
+.sidebar__ws-del:hover {
+  color: #ff453a;
+}
+
+.sidebar__ws-del i {
+  width: auto;
+  font-size: 11px;
+  color: inherit;
+}
+
+/* 추가 로드 버튼 */
+.sidebar__ws-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+}
+
+.sidebar__ws-more i {
+  font-size: 10px;
+}
+
+/* ============================================================
+   러비니 어드민 진입 (AI Image Maker 기능과 구분되는 별도 섹션)
+   ============================================================ */
+
+.sidebar__divider {
+  height: 1px;
+  margin: var(--spacing-md) var(--spacing-md) var(--spacing-lg);
+  background: var(--color-border);
+}
+
+.sidebar__group-label {
+  padding: 0 var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.sidebar__admin-entry {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 10px var(--spacing-md);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.sidebar__admin-entry i {
+  width: 20px;
+  text-align: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.sidebar__admin-entry:hover {
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+}
+
+.sidebar__admin-label {
+  margin-left: var(--spacing-md);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar__admin-entry .sidebar__admin-arrow {
+  width: auto;
+  margin-left: auto;
+  font-size: 10px;
+}
+
+/* 러비니 어드민 진입 — 사이드바 접힘 상태 */
+body.sidebar-collapsed .sidebar__group-label {
+  display: none;
+}
+
+body.sidebar-collapsed .sidebar__admin-label,
+body.sidebar-collapsed .sidebar__admin-arrow {
+  width: 0;
+  margin-left: 0;
+  opacity: 0;
+}

@@ -1,0 +1,345 @@
+/* ============================================================
+   AI Image Maker — 이미지 편집 모달 (ImageEditor)
+   - 왼쪽: 대상 이미지(레퍼런스) / 가운데: 편집 이미지 / 오른쪽: 보정 슬라이더
+   - 색상·여백·모서리는 theme.css 변수만 사용
+   ============================================================ */
+
+.ie-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 700; /* 라이트박스(600)보다 위 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-md);
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.ie-dialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- 헤더 ---------- */
+
+.ie-head {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ie-head h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.ie-head__count {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--color-surface-elevated);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ie-head__close {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--color-text-secondary);
+  font-size: 16px;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.ie-head__close:hover {
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+}
+
+/* ---------- 본문 (미리보기 + 슬라이더) ---------- */
+
+.ie-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ---------- 편집 이미지 ---------- */
+
+.ie-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--spacing-lg);
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.ie-stage__label {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ie-stage__label.is-original {
+  background: rgba(255, 255, 255, 0.9);
+  color: #1c1c1e;
+}
+
+.ie-stage__canvas {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* 모달 내부 토스트 — 결과 영역 알림은 모달에 가려지므로 여기서 안내 */
+.ie-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  z-index: 2;
+  max-width: 80%;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  pointer-events: none;
+}
+
+.ie-toast.is-error {
+  color: #ff9f0a;
+}
+
+.ie-stage__loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 13px;
+}
+
+.ie-stage__loading i {
+  font-size: 22px;
+}
+
+.ie-stage__badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(10, 132, 255, 0.9);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ---------- 슬라이더 패널 ---------- */
+
+.ie-panel {
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  flex-shrink: 0;
+  padding: var(--spacing-lg);
+  border-left: 1px solid var(--color-border);
+  overflow-y: auto;
+}
+
+.ie-panel__title {
+  margin-bottom: var(--spacing-md);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-tertiary);
+  letter-spacing: 0.04em;
+}
+
+.ie-slider {
+  margin-bottom: var(--spacing-lg);
+}
+
+.ie-slider__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.ie-slider__head label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.ie-slider__head label i {
+  width: 14px;
+  text-align: center;
+  color: var(--color-text-tertiary);
+}
+
+.ie-slider__value {
+  min-width: 40px;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  transition: background var(--transition-fast);
+}
+
+.ie-slider__value:hover {
+  background: var(--color-surface-pressed);
+}
+
+.ie-slider input[type="range"] {
+  width: 100%;
+  accent-color: var(--color-text);
+  cursor: pointer;
+}
+
+/* ---------- 대상 썸네일 (여러 장일 때) ---------- */
+
+.ie-thumbs__label {
+  margin-top: auto;
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-border);
+  margin-bottom: var(--spacing-sm);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-tertiary);
+  letter-spacing: 0.04em;
+}
+
+.ie-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-sm);
+}
+
+.ie-thumb {
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+  transition: border-color var(--transition-fast);
+}
+
+.ie-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ie-thumb:hover {
+  border-color: var(--color-border);
+}
+
+.ie-thumb.is-active {
+  border-color: var(--color-text);
+}
+
+/* ---------- 하단 버튼 ---------- */
+
+.ie-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.ie-foot__group {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.ie-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.ie-btn:hover {
+  background: var(--color-surface-pressed);
+}
+
+.ie-btn--ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+
+.ie-btn--ghost:hover {
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+}
+
+/* 원본 보기 토글 활성 상태 */
+.ie-toggle.is-active {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.ie-btn--primary {
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-weight: 600;
+}
+
+.ie-btn--primary:hover {
+  opacity: 0.85;
+}

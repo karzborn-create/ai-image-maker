@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Image Maker</title>
+
+  <!-- Font Awesome (로컬 번들 — 네트워크 의존성 제거) -->
+  <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+
+  <!-- 테마 & 공통 스타일 -->
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/base.css">
+
+  <!-- 컴포넌트 스타일 -->
+  <link rel="stylesheet" href="css/components/sidebar.css">
+
+  <!-- 테마 (라이트) -->
+  <link rel="stylesheet" href="css/themes/light.css">
+
+  <!-- 화면별 컴포넌트 스타일 -->
+  <link rel="stylesheet" href="css/components/image-maker.css">
+  <link rel="stylesheet" href="css/components/product-info.css">
+  <link rel="stylesheet" href="css/components/workspaces.css">
+  <link rel="stylesheet" href="css/components/image-manage.css">
+  <link rel="stylesheet" href="css/components/image-editor.css">
+  <link rel="stylesheet" href="css/components/prompt-manage.css">
+  <link rel="stylesheet" href="css/components/prompt-batch.css">
+  <link rel="stylesheet" href="css/components/assets.css">
+  <link rel="stylesheet" href="css/components/storage-manage.css">
+  <link rel="stylesheet" href="css/components/confirm-modal.css">
+  <link rel="stylesheet" href="css/components/update-modal.css">
+
+  <!-- 러비니 어드민 전용 스타일 -->
+  <link rel="stylesheet" href="luvini-admin/css/admin-theme.css">
+  <link rel="stylesheet" href="luvini-admin/css/admin.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- 사이드바 -->
+    <aside id="sidebar" class="sidebar" aria-label="주요 메뉴">
+      <header class="sidebar__header">
+        <div class="sidebar__logo">
+          <i class="fa-solid fa-shirt sidebar__logo-icon" aria-hidden="true"></i>
+          <span class="sidebar__title">AI Image Maker</span>
+        </div>
+        <button
+          id="sidebar-toggle"
+          class="sidebar__toggle"
+          type="button"
+          aria-label="사이드바 접기"
+          title="사이드바 접기/펼치기"
+        >
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </header>
+
+      <nav class="sidebar__nav">
+        <ul class="sidebar__menu">
+          <li>
+            <a href="#" class="sidebar__menu-item is-active" data-menu="image-maker" title="이미지 제작">
+              <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+              <span class="sidebar__menu-label">이미지 제작</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="sidebar__menu-item" data-menu="assets" title="에셋">
+              <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+              <span class="sidebar__menu-label">에셋</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="sidebar__menu-item" data-menu="image-manage" title="이미지 관리">
+              <i class="fa-solid fa-images" aria-hidden="true"></i>
+              <span class="sidebar__menu-label">이미지 관리</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="sidebar__menu-item" data-menu="prompt-manage" title="프롬프트 관리">
+              <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+              <span class="sidebar__menu-label">프롬프트 관리</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="sidebar__menu-item" data-menu="prompt-batch" title="프롬프트 대량요청">
+              <i class="fa-solid fa-list-check" aria-hidden="true"></i>
+              <span class="sidebar__menu-label">프롬프트 대량요청</span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- 러비니 어드민 진입 (AI Image Maker 기능과 구분되는 별도 관리 화면) -->
+        <div class="sidebar__divider" aria-hidden="true"></div>
+        <p class="sidebar__group-label">관리 시스템</p>
+        <button id="luvini-admin-entry" class="sidebar__admin-entry" type="button" title="러비니 어드민">
+          <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+          <span class="sidebar__admin-label">러비니 어드민</span>
+          <i class="fa-solid fa-arrow-right sidebar__admin-arrow" aria-hidden="true"></i>
+        </button>
+
+        <p class="sidebar__ws-label">작업영역</p>
+        <div class="sidebar__search">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input id="workspace-search" type="text" placeholder="작업영역 검색" aria-label="작업영역 검색">
+        </div>
+        <ul id="sidebar-workspace-list" class="sidebar__ws-list"></ul>
+      </nav>
+
+      <!-- 푸터 (테마 전환) -->
+      <footer class="sidebar__footer">
+        <button
+          id="theme-toggle"
+          class="sidebar__theme-toggle"
+          type="button"
+          title="테마 전환"
+        >
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
+          <span class="sidebar__theme-label">라이트 모드</span>
+        </button>
+      </footer>
+    </aside>
+
+    <!-- 콘텐츠 영역 — 화면별 컴포넌트가 마운트되는 곳 -->
+    <main id="content" class="content">
+
+      <!-- 작업영역 목록 화면 -->
+      <section id="screen-workspaces" class="screen is-active" data-screen="workspaces">
+        <div class="ws-list">
+          <header class="ws-list__header">
+            <div class="ws-list__search">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <input id="ws-list-search" type="text" placeholder="작업영역 검색" aria-label="작업영역 검색">
+            </div>
+            <button id="ws-list-create" class="ws-list__create" type="button">
+              <i class="fa-solid fa-folder-plus"></i>
+              <span>새 작업영역</span>
+            </button>
+          </header>
+
+          <p id="ws-list-empty" class="ws-list__empty" hidden>
+            작업영역이 없습니다.<br>[새 작업영역] 버튼으로 첫 작업영역을 만들어보세요.
+          </p>
+          <div id="ws-list-grid" class="ws-list__grid"></div>
+        </div>
+      </section>
+
+      <!-- 이미지 제작 화면 (작업영역 상세) -->
+      <section id="screen-image-maker" class="screen" data-screen="image-maker">
+        <header class="im-ws-header">
+          <button id="im-back" class="im-ws-header__back" type="button">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>작업영역</span>
+          </button>
+          <h1 id="im-ws-title" class="im-ws-header__title"></h1>
+          <button id="im-ws-rename" class="im-ws-header__icon-btn" type="button" title="작업영역 이름 변경" aria-label="작업영역 이름 변경">
+            <i class="fa-solid fa-pen" aria-hidden="true"></i>
+          </button>
+          <button id="im-ws-delete" class="im-ws-header__icon-btn is-danger" type="button" title="작업영역 삭제" aria-label="작업영역 삭제">
+            <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+          </button>
+          <div class="im-ws-header__actions">
+            <button id="im-folder" class="im-ws-header__settings" type="button" title="저장 폴더 설정">
+              <i class="fa-solid fa-folder-open"></i>
+              <span class="im-ws-header__folder-name">저장 폴더</span>
+            </button>
+            <button id="im-folder-clear" class="im-ws-header__folder-clear" type="button" title="저장 폴더 해제" hidden>
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+            <button id="im-settings" class="im-ws-header__settings" type="button" title="R2 설정">
+              <i class="fa-solid fa-gear"></i>
+              <span>R2 설정</span>
+            </button>
+          </div>
+        </header>
+        <div id="im-maker-mount" class="im-maker-mount"></div>
+      </section>
+
+      <!-- 이미지 관리 화면 (전체 이미지 그리드) -->
+      <section id="screen-image-manage" class="screen" data-screen="image-manage">
+        <div id="im-manage-mount" class="im-manage-mount"></div>
+      </section>
+
+      <!-- [프롬프트 관리] 화면 (폴더 단위로 프롬프트를 정리하는 화면) -->
+      <section id="screen-prompt-manage" class="screen" data-screen="prompt-manage">
+        <div id="pm-mount" class="pm-mount"></div>
+      </section>
+
+      <!-- [프롬프트 대량요청] 화면 (이미지별 카메라 구도·자세 프롬프트를 Replicate GPT로 대량 요청) -->
+      <section id="screen-prompt-batch" class="screen" data-screen="prompt-batch">
+        <div id="pb-mount" class="pb-mount"></div>
+      </section>
+
+      <!-- [에셋] 화면 (주기적으로 쓰는 참고 이미지를 폴더 단위로 관리하는 화면) -->
+      <section id="screen-assets" class="screen" data-screen="assets">
+        <div id="as-mount" class="as-mount"></div>
+      </section>
+
+    </main>
+
+    <!-- 러비니 어드민 화면 (별도 관리 화면 — luvini-admin/ 전용 코드) -->
+    <div id="luvini-admin" class="lu-admin" hidden></div>
+
+    <!-- 새 작업영역 생성 모달 -->
+    <div id="ws-modal" class="ws-modal" hidden>
+      <div class="ws-modal__dialog" role="dialog" aria-modal="true" aria-label="새 작업영역">
+        <h2 id="ws-modal-title">새 작업영역</h2>
+        <input id="ws-modal-name" type="text" placeholder="작업영역 이름 (예: 여름 티셔츠)" maxlength="30">
+        <div class="ws-modal__actions">
+          <button id="ws-modal-cancel" type="button">취소</button>
+          <button id="ws-modal-create" type="button">생성</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- R2 설정 모달 -->
+    <div id="settings-modal" class="ws-modal" hidden>
+      <div class="ws-modal__dialog ws-settings__dialog" role="dialog" aria-modal="true" aria-label="R2 설정">
+        <h2>Cloudflare R2 설정</h2>
+        <p class="ws-settings__desc">
+          생성된 이미지를 <b>{작업영역명}/{날짜}/{파일명}</b> 형태로 R2에 저장합니다.<br>
+          자격증명이 없으면 로컬에만 저장됩니다.<br><br>
+          아래 <b>Worker URL</b>은 R2에 저장된 이미지를 앱에서 표시하기 위해 필요합니다.<br>
+          (Cloudflare Workers에 <b>worker.js</b>를 배포한 뒤 그 주소를 입력하세요)
+        </p>
+        <label class="ws-settings__field">
+          <span>Account ID</span>
+          <input id="r2-account" type="text" placeholder="32자리 계정 ID" autocomplete="off">
+        </label>
+        <label class="ws-settings__field">
+          <span>Access Key ID</span>
+          <input id="r2-access" type="text" placeholder="R2 API 토큰의 Access Key" autocomplete="off">
+        </label>
+        <label class="ws-settings__field">
+          <span>Secret Access Key</span>
+          <input id="r2-secret" type="password" placeholder="R2 API 토큰의 Secret Key" autocomplete="off">
+        </label>
+        <label class="ws-settings__field">
+          <span>Bucket 이름</span>
+          <input id="r2-bucket" type="text" placeholder="ai-image-maker" autocomplete="off">
+        </label>
+        <label class="ws-settings__field">
+          <span>Worker URL (이미지 서빙)</span>
+          <input id="r2-worker-url" type="text" placeholder="https://ai-image-maker.xxx.workers.dev" autocomplete="off">
+        </label>
+        <label class="ws-settings__field">
+          <span>이미지 접근 키 (선택)</span>
+          <input id="r2-image-key" type="password" placeholder="Worker에 설정한 R2_IMAGE_KEY 값" autocomplete="off">
+        </label>
+        <p id="r2-test-result" class="ws-settings__result" hidden></p>
+
+        <div class="ws-settings__backup">
+          <p class="ws-settings__backup-desc">
+            다른 PC로 옮길 때 사용합니다. <b>API 키 · R2 키 · 어드민 토큰</b>이 평문으로 담기니
+            안전한 곳에 보관하세요. (작업영역은 포함되지 않습니다)
+          </p>
+          <div class="ws-settings__backup-actions">
+            <button id="r2-export" type="button">설정 내보내기</button>
+            <button id="r2-import" type="button">설정 가져오기</button>
+            <input id="r2-import-file" type="file" accept=".json,application/json" hidden>
+          </div>
+        </div>
+
+        <div class="ws-modal__actions">
+          <button id="r2-test" type="button">연결 테스트</button>
+          <button id="r2-cancel" type="button">닫기</button>
+          <button id="r2-save" type="button">저장</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 외부 라이브러리 (로컬 번들) -->
+  <script src="assets/sortable/Sortable.min.js"></script>
+  <script src="assets/xlsx/xlsx.full.min.js"></script>
+  <script src="assets/jszip/jszip.min.js"></script>
+
+  <!-- 설정 데이터 -->
+  <script src="js/config/schemas.js"></script>
+  <script src="js/config/example-names.js"></script>
+
+  <!-- 서비스 -->
+  <script src="js/services/storage.js"></script>
+  <script src="js/services/attachment-cleanup.js"></script>
+  <script src="js/services/fal.js"></script>
+  <script src="js/services/replicate-image.js"></script>
+  <script src="js/services/gpt-prompt.js"></script>
+  <script src="js/services/pose-prompts.js"></script>
+
+  <!-- 컴포넌트 스크립트 -->
+  <script src="js/components/Sidebar.js"></script>
+  <script src="js/components/ThemeManager.js"></script>
+  <script src="js/components/ConfirmModal.js"></script>
+  <script src="js/components/UpdateModal.js"></script>
+  <script src="js/components/ProductInfo.js"></script>
+  <script src="js/components/ImageEditor.js"></script>
+  <script src="js/components/ImageMaker.js"></script>
+  <script src="js/components/WorkspaceManager.js"></script>
+  <script src="js/components/ImageManage.js"></script>
+  <script src="js/components/PromptManage.js"></script>
+  <script src="js/components/PromptBatch.js"></script>
+  <script src="js/components/AssetManager.js"></script>
+  <script src="js/components/StorageManage.js"></script>
+
+  <!-- 러비니 어드민 (별도 관리 화면 — luvini-admin/ 전용 코드) -->
+  <script src="luvini-admin/js/data/mock-data.js"></script>
+  <script src="luvini-admin/js/services/admin-api.js"></script>
+  <script src="luvini-admin/js/services/admin-repository.js"></script>
+  <script src="luvini-admin/js/utils/date.js"></script>
+  <script src="luvini-admin/js/utils/issue-status.js"></script>
+<script src="luvini-admin/js/utils/exchange-status.js"></script>
+  <script src="luvini-admin/js/utils/profit.js"></script>
+  <script src="luvini-admin/js/utils/purchase-order-columns.js"></script>
+  <script src="luvini-admin/js/utils/settlement-columns.js"></script>
+  <script src="luvini-admin/js/services/purchase-order-store.js"></script>
+  <script src="luvini-admin/js/services/purchase-order-service.js"></script>
+  <script src="luvini-admin/js/services/settlement-service.js"></script>
+  <script src="luvini-admin/js/components/admin-page-header.js"></script>
+  <script src="luvini-admin/js/components/admin-stat-card.js"></script>
+  <script src="luvini-admin/js/components/admin-data-panel.js"></script>
+  <script src="luvini-admin/js/components/admin-settings-modal.js"></script>
+  <script src="luvini-admin/js/components/admin-sidebar.js"></script>
+  <script src="luvini-admin/js/components/admin-product-modal.js"></script>
+  <script src="luvini-admin/js/components/admin-confirm.js"></script>
+  <script src="luvini-admin/js/components/admin-date-picker.js"></script>
+  <script src="luvini-admin/js/components/admin-month-calendar.js"></script>
+  <script src="luvini-admin/js/components/admin-schedule-modal.js"></script>
+  <script src="luvini-admin/js/components/admin-issue-modal.js"></script>
+  <script src="luvini-admin/js/components/admin-issue-drawer.js"></script>
+  <script src="luvini-admin/js/components/admin-stock-modal.js"></script>
+  <script src="luvini-admin/js/components/admin-return-modal.js"></script>
+<script src="luvini-admin/js/components/admin-exchange-modal.js"></script>
+  <script src="luvini-admin/js/components/admin-purchase-summary.js"></script>
+  <script src="luvini-admin/js/components/admin-stock-update-modal.js"></script>
+  <script src="luvini-admin/js/pages/product-info.js"></script>
+  <script src="luvini-admin/js/pages/product-schedule.js"></script>
+  <script src="luvini-admin/js/pages/product-issue.js"></script>
+  <script src="luvini-admin/js/pages/inventory.js"></script>
+  <script src="luvini-admin/js/pages/returns.js"></script>
+<script src="luvini-admin/js/pages/exchange.js"></script>
+  <script src="luvini-admin/js/pages/settlement.js"></script>
+  <script src="luvini-admin/js/pages/purchase-order.js"></script>
+  <script src="luvini-admin/js/admin.js"></script>
+
+  <!-- 앱 초기화 -->
+  <script src="js/app.js"></script>
+</body>
+</html>

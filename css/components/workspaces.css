@@ -1,0 +1,447 @@
+/* ============================================================
+   AI Image Maker — WorkspaceManager 컴포넌트 스타일
+   작업영역 목록 화면 · 카드 · 생성 모달
+   ============================================================ */
+
+.ws-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-scrollbar) transparent;
+}
+
+/* 스크롤바 (webkit) */
+.ws-list::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.ws-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ws-list::-webkit-scrollbar-thumb {
+  background: var(--color-scrollbar);
+  border-radius: 999px;
+}
+
+.ws-list::-webkit-scrollbar-thumb:hover {
+  background: var(--color-scrollbar-hover);
+}
+
+.ws-list::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.ws-list__header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.ws-list__search {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex: 1;
+  max-width: 360px;
+  padding: 10px var(--spacing-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-tertiary);
+}
+
+.ws-list__search i {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.ws-list__search input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.ws-list__search input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.ws-list__create {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 14px;
+  font-weight: 600;
+  transition: opacity var(--transition-fast);
+}
+
+.ws-list__create:hover {
+  opacity: 0.85;
+}
+
+.ws-list__grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+/* ---------- 작업영역 표(table) 형식 리스트 ---------- */
+
+.ws-table {
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+/* 헤더/행 공통 컬럼 그리드: 이름(넓게) | 생성일 | 진입 화살표 | 이름변경·삭제 */
+.ws-table__head,
+.ws-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px 36px 72px;
+  align-items: center;
+  gap: var(--spacing-md);
+  width: 100%;
+}
+
+.ws-table__head {
+  padding: 10px var(--spacing-lg);
+  background: var(--color-surface-elevated);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.ws-card {
+  padding: 12px var(--spacing-lg);
+  border: none;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.ws-card:hover {
+  background: var(--color-surface-elevated);
+}
+
+.ws-card:focus-visible {
+  outline: 2px solid var(--color-text-tertiary);
+  outline-offset: -2px;
+}
+
+/* 이름 변경 · 삭제 버튼 영역 (행 호버 시 표시) */
+.ws-card__action-col {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-xs);
+}
+
+.ws-card__rename,
+.ws-card__delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
+}
+
+.ws-card:hover .ws-card__rename,
+.ws-card:hover .ws-card__delete,
+.ws-card__rename:focus-visible,
+.ws-card__delete:focus-visible {
+  opacity: 1;
+}
+
+.ws-card__rename:hover {
+  background: var(--color-surface-pressed);
+  color: var(--color-text);
+}
+
+.ws-card__delete:hover {
+  background: var(--color-surface-pressed);
+  color: #ff453a;
+}
+
+.ws-card__name-col {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-width: 0;
+}
+
+.ws-card__icon {
+  font-size: 16px;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.ws-card__name {
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ws-card__date-col,
+.ws-table__date-col {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ws-card__date-col {
+  font-size: 13px;
+  color: var(--color-text-tertiary);
+}
+
+.ws-card__arrow-col,
+.ws-table__arrow-col {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ws-card__arrow-col {
+  color: var(--color-text-tertiary);
+  font-size: 13px;
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.ws-card:hover .ws-card__arrow-col {
+  color: var(--color-text);
+  transform: translateX(2px);
+}
+
+/* 목록 화면 "추가 로드" 버튼 */
+.ws-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-md);
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.ws-more:hover {
+  background: var(--color-surface-elevated);
+  border-color: var(--color-text-tertiary);
+  color: var(--color-text);
+}
+
+.ws-list__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--color-text-tertiary);
+}
+
+/* ---------- 새 작업영역 모달 ---------- */
+
+.ws-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.ws-modal__dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  width: 360px;
+  padding: var(--spacing-xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+}
+
+.ws-modal__dialog h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ws-modal__dialog input {
+  padding: 10px var(--spacing-md);
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.ws-modal__dialog input:focus {
+  outline: none;
+  border-color: var(--color-text-tertiary);
+}
+
+.ws-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+}
+
+.ws-modal__actions button {
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#ws-modal-cancel {
+  background: var(--color-surface-elevated);
+  color: var(--color-text-secondary);
+}
+
+#ws-modal-cancel:hover {
+  color: var(--color-text);
+}
+
+#ws-modal-create {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+#ws-modal-create:hover {
+  opacity: 0.85;
+}
+
+/* ---------- R2 설정 모달 ---------- */
+
+.ws-settings__dialog {
+  width: 420px;
+}
+
+.ws-settings__desc {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+.ws-settings__desc b {
+  color: var(--color-text);
+}
+
+.ws-settings__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.ws-settings__field span {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.ws-settings__field input {
+  padding: 10px var(--spacing-md);
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.ws-settings__field input:focus {
+  outline: none;
+  border-color: var(--color-text-tertiary);
+}
+
+.ws-settings__result {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ws-settings__result.is-ok {
+  color: #30d158;
+}
+
+.ws-settings__result.is-error {
+  color: #ff453a;
+}
+
+/* ---------- 설정 백업 (내보내기 / 가져오기) ---------- */
+
+.ws-settings__backup {
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.ws-settings__backup-desc {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.ws-settings__backup-desc b {
+  color: var(--color-text);
+}
+
+.ws-settings__backup-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.ws-settings__backup-actions button {
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--color-surface-elevated);
+  color: var(--color-text-secondary);
+}
+
+.ws-settings__backup-actions button:hover {
+  color: var(--color-text);
+}
+
+#r2-test {
+  background: var(--color-surface-elevated);
+  color: var(--color-text-secondary);
+}
+
+#r2-test:hover {
+  color: var(--color-text);
+}

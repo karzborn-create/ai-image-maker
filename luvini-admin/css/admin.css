@@ -1,0 +1,3349 @@
+/* ============================================================
+   러비니 어드민 — 전용 레이아웃 & UI
+   기본 디자인 토큰은 css/theme.css · css/themes/light.css 를 재사용합니다.
+   ============================================================ */
+
+/* ---------- 어드민 진입 시 AI Image Maker UI 숨김 ---------- */
+body.lu-admin-mode #sidebar,
+body.lu-admin-mode #content {
+  display: none;
+}
+
+/* ---------- 루트 레이아웃 ---------- */
+.lu-admin {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family);
+}
+
+/* ---------- 어드민 전용 사이드바 ---------- */
+.lu-sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 248px;
+  flex-shrink: 0;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+}
+
+.lu-sidebar__header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  height: 64px;
+  padding: 0 var(--spacing-lg);
+  flex-shrink: 0;
+}
+
+.lu-sidebar__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex: 1;
+  min-width: 0;
+}
+
+.lu-sidebar__logo-icon {
+  font-size: 18px;
+  color: var(--admin-accent);
+}
+
+.lu-sidebar__title {
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lu-sidebar__nav {
+  flex: 1;
+  padding: var(--spacing-sm) var(--spacing-md);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-scrollbar) transparent;
+}
+
+.lu-sidebar__nav::-webkit-scrollbar,
+.lu-main::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.lu-sidebar__nav::-webkit-scrollbar-track,
+.lu-main::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.lu-sidebar__nav::-webkit-scrollbar-thumb,
+.lu-main::-webkit-scrollbar-thumb {
+  background: var(--color-scrollbar);
+  border-radius: 999px;
+}
+
+/* 그룹 (업무 성격별 묶음) */
+.lu-sidebar__group + .lu-sidebar__group {
+  margin-top: var(--spacing-xl);
+}
+
+.lu-sidebar__group-label {
+  padding: 0 var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+.lu-sidebar__menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.lu-sidebar__item {
+  display: flex;
+  align-items: center;
+  padding: 9px var(--spacing-md);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.lu-sidebar__item i {
+  width: 20px;
+  text-align: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.lu-sidebar__item:hover {
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+}
+
+.lu-sidebar__item.is-active {
+  background: var(--color-surface-pressed);
+  color: var(--color-text);
+}
+
+.lu-sidebar__item.is-active i {
+  color: var(--admin-accent);
+}
+
+.lu-sidebar__item-label {
+  margin-left: var(--spacing-md);
+}
+
+.lu-sidebar__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-top: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.lu-sidebar__action {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 10px var(--spacing-md);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.lu-sidebar__action i {
+  width: 20px;
+  text-align: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.lu-sidebar__action span {
+  margin-left: var(--spacing-md);
+}
+
+.lu-sidebar__action:hover {
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+}
+
+/* ---------- 메인 영역 ---------- */
+.lu-main {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: var(--spacing-xl);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-scrollbar) transparent;
+}
+
+/* ---------- 페이지 헤더 ---------- */
+.lu-page__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.lu-page__actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-shrink: 0;
+}
+
+.lu-page__title {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.lu-page__desc {
+  margin-top: var(--spacing-xs);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- KPI 카드 ---------- */
+.lu-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+}
+
+.lu-kpi {
+  padding: var(--spacing-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.lu-kpi__label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.lu-kpi__label i {
+  font-size: 13px;
+}
+
+.lu-kpi__value {
+  margin-top: var(--spacing-sm);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--admin-accent);
+}
+
+.lu-kpi__value--plain {
+  color: var(--color-text);
+}
+
+.lu-kpi__delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: var(--spacing-sm);
+  padding: 2px 8px;
+  border: 1px solid var(--admin-accent-border);
+  border-radius: 999px;
+  background: var(--admin-accent-soft);
+  color: var(--admin-accent);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.lu-kpi__delta.is-down {
+  border-color: var(--color-border);
+  background: var(--color-surface-elevated);
+  color: var(--color-text-secondary);
+}
+
+/* ---------- 데이터 패널 ---------- */
+.lu-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.lu-panel__toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.lu-panel__search {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex: 1;
+  max-width: 320px;
+  padding: 8px var(--spacing-md);
+  background: var(--color-surface-elevated);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--color-text-tertiary);
+}
+
+.lu-panel__search i {
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.lu-panel__search input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.lu-panel__count {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.lu-panel__body {
+  padding: var(--spacing-xl) var(--spacing-lg);
+}
+
+.lu-panel__empty {
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--color-text-tertiary);
+}
+
+.lu-panel__empty i {
+  display: block;
+  margin-bottom: var(--spacing-sm);
+  font-size: 22px;
+}
+
+.lu-panel__body--flush {
+  padding: 0;
+  overflow-x: auto;
+}
+
+/* ---------- 엑셀형 데이터 표 ---------- */
+.lu-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.lu-table th,
+.lu-table td {
+  padding: 6px 10px;
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.lu-table th {
+  background: var(--color-surface-elevated);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.lu-table th:last-child,
+.lu-table td:last-child {
+  border-right: none;
+}
+
+.lu-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.lu-table tbody tr:hover td {
+  background: var(--color-surface-elevated);
+}
+
+.lu-table__no,
+.lu-table__code {
+  font-variant-numeric: tabular-nums;
+}
+
+.lu-table__no {
+  width: 52px;
+  text-align: right;
+  color: var(--color-text-tertiary);
+}
+
+.lu-table__thumb {
+  width: 64px;
+}
+
+.lu-table__thumb img {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-elevated);
+}
+
+.lu-table td.lu-table__empty {
+  padding: var(--spacing-xl);
+  text-align: center;
+  color: var(--color-text-tertiary);
+  white-space: normal;
+}
+
+/* ---------- 버튼 ---------- */
+.lu-btn {
+  padding: 9px var(--spacing-lg);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-elevated);
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.lu-btn i {
+  margin-right: 6px;
+  font-size: 12px;
+}
+
+.lu-btn:hover {
+  color: var(--color-text);
+}
+
+.lu-btn--primary {
+  background: var(--admin-accent-solid);
+  color: var(--admin-accent-on-solid);
+}
+
+.lu-btn--primary:hover {
+  background: var(--admin-accent-strong);
+  color: var(--admin-accent-on-solid);
+}
+
+/* ---------- 모달 · 입력 폼 ---------- */
+.lu-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xl);
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.lu-modal__dialog {
+  flex: 0 0 auto;                 /* 내용이 적어도 폭이 줄어들지 않도록 고정 */
+  width: min(520px, 100%);
+  max-width: 520px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: var(--spacing-xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.lu-modal__title {
+  margin-bottom: var(--spacing-lg);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.lu-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-lg);
+}
+
+.lu-form__field {
+  display: block;
+  margin-bottom: var(--spacing-md);
+}
+
+.lu-form__label {
+  display: block;
+  margin-bottom: var(--spacing-xs);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.lu-form__input {
+  width: 100%;
+  padding: 9px var(--spacing-md);
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.lu-form__input:focus {
+  border-color: var(--admin-accent-border);
+}
+
+.lu-form__error {
+  margin-bottom: var(--spacing-md);
+  font-size: 12px;
+  color: #ff453a;
+}
+
+.lu-form__label--block {
+  margin-top: var(--spacing-md);
+}
+
+.lu-form__hint {
+  margin-bottom: var(--spacing-sm);
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+}
+
+.lu-form__hint.is-set {
+  color: var(--admin-accent);
+  font-weight: 600;
+}
+
+.lu-form__textarea {
+  width: 100%;
+  padding: 9px var(--spacing-md);
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  outline: none;
+  resize: vertical;
+  transition: border-color var(--transition-fast);
+}
+
+.lu-form__textarea:focus {
+  border-color: var(--admin-accent-border);
+}
+
+/* ---------- 검색형 콤보박스 ---------- */
+.lu-combo {
+  position: relative;
+  margin-bottom: var(--spacing-md);
+}
+
+.lu-combo__list {
+  /* 모달(overflow) 안에서 잘리거나 겹치지 않도록 일반 흐름으로 표시 */
+  display: none;
+  max-height: 200px;
+  overflow-y: auto;
+  margin-top: 4px;
+  padding: var(--spacing-xs);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-scrollbar) transparent;
+}
+
+.lu-combo__list.is-open {
+  display: block;
+}
+
+.lu-combo__item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  padding: 8px var(--spacing-md);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-size: 13px;
+  text-align: left;
+}
+
+.lu-combo__item:hover {
+  background: var(--color-surface-elevated);
+}
+
+.lu-combo__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lu-combo__code {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.lu-combo__empty {
+  padding: 8px var(--spacing-md);
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+}
+
+/* ---------- 캘린더(Date Picker) ---------- */
+.lu-cal {
+  margin-top: var(--spacing-sm);
+  padding: var(--spacing-md);
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.lu-cal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-sm);
+}
+
+.lu-cal__title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lu-cal__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.lu-cal__nav:hover {
+  background: var(--color-surface-pressed);
+  color: var(--color-text);
+}
+
+.lu-cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.lu-cal__weekday {
+  padding: 4px 0;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-tertiary);
+}
+
+.lu-cal__day {
+  padding: 6px 0;
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-size: 12.5px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.lu-cal__day.is-empty {
+  visibility: hidden;
+}
+
+.lu-cal__day:hover {
+  background: var(--color-surface-pressed);
+}
+
+.lu-cal__day.is-today {
+  border: 1px solid var(--admin-accent-border);
+}
+
+.lu-cal__day.is-selected {
+  background: var(--admin-accent-solid);
+  color: var(--admin-accent-on-solid);
+  font-weight: 700;
+}
+
+.lu-cal__day.is-range {
+  background: var(--admin-accent-soft);
+  color: var(--admin-accent);
+  border-radius: 0;
+}
+
+/* ---------- 상품별 일정 (상품 묶음형 일정 표) ---------- */
+.lu-table--sched {
+  table-layout: fixed;
+}
+
+.lu-sched-col--date {
+  width: 200px;
+}
+
+.lu-sched-col--product {
+  width: 480px;
+}
+
+.lu-sched-col--wholesale {
+  width: 150px;
+}
+
+.lu-sched-col--option {
+  width: 140px;
+}
+
+.lu-sched-col--actions {
+  width: 84px;
+}
+
+/* 예정 · 지난 일정 탭 (엑셀 시트) */
+.lu-sched-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: var(--spacing-md);
+  padding: 3px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+}
+
+.lu-sched-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  color: var(--color-text-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.lu-sched-tab i {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.lu-sched-tab:hover {
+  color: var(--color-text);
+}
+
+.lu-sched-tab.is-active {
+  background: var(--admin-accent-soft);
+  color: var(--admin-accent);
+}
+
+.lu-sched-tab__count {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--color-surface-elevated);
+  color: var(--color-text-secondary);
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.lu-sched-tab.is-active .lu-sched-tab__count {
+  background: var(--admin-accent-solid);
+  color: var(--admin-accent-on-solid);
+}
+
+/* 옵션 체크박스 (일정 등록 모달) */
+.lu-sched-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lu-sched-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface-elevated);
+  color: var(--color-text-secondary);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.lu-sched-option input {
+  margin: 0;
+  accent-color: var(--admin-accent-strong);
+}
+
+.lu-sched-option.is-checked {
+  border-color: var(--admin-accent-border);
+  background: var(--admin-accent-soft);
+  color: var(--admin-accent);
+  font-weight: 600;
+}
+
+/* 옵션별 입고일 태그칩 (모달 · 입고일 위) */
+.lu-sched-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.lu-sched-tags:empty {
+  display: none;
+}
+
+.lu-sched-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 11px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface-elevated);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.lu-sched-tag__name {
+  font-weight: 600;
+}
+
+.lu-sched-tag__date {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.lu-sched-tag:hover {
+  color: var(--color-text);
+}
+
+.lu-sched-tag.is-active {
+  border-color: var(--admin-accent-border);
+  background: var(--admin-accent-soft);
+  color: var(--admin-accent);
+}
+
+.lu-sched-tag.is-active .lu-sched-tag__date {
+  color: var(--admin-accent);
+}
+
+/* 상품 그룹 첫 행 상단 구분선 */
+.lu-table--sched tbody .lu-sched-row.is-group-start td {
+  border-top: 2px solid var(--color-border);
+}
+
+/* 오늘 입고 행 — 라임 강조 */
+.lu-table--sched tbody .lu-sched-row.is-today td {
+  background: var(--admin-accent-soft);
+}
+
+.lu-table--sched tbody .lu-sched-row.is-today:hover td {
+  background: var(--admin-accent-soft);
+}
+
+.lu-table--sched tbody .lu-sched-row.is-today td:first-child {
+  box-shadow: inset 2px 0 0 var(--admin-accent);
+}
+
+/* 지난 일정 행 — 톤 낮춤 */
+.lu-table--sched tbody .lu-sched-row.is-past td {
+  color: var(--color-text-tertiary);
+}
+
+/* 입고일 */
+.lu-table--sched td.lu-sched__date {
+  white-space: normal;
+}
+
+.lu-sched__date-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 4px;
+}
+
+.lu-sched__date-main {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--admin-accent);
+}
+
+.lu-sched__weekday {
+  margin-left: 3px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--color-text-tertiary);
+}
+
+/* 기간 일정 종료일 */
+.lu-sched__date-range {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--admin-accent);
+}
+
+.lu-sched-row.is-past .lu-sched__date-range {
+  color: var(--color-text-tertiary);
+}
+
+.lu-sched-row.is-past .lu-sched__date-main {
+  color: var(--color-text-tertiary);
+}
+
+/* D-day 배지 */
+.lu-dday {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 2px 7px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  vertical-align: 1px;
+}
+
+.lu-dday.is-today {
+  background: var(--admin-accent-solid);
+  color: var(--admin-accent-on-solid);
+}
+
+.lu-dday.is-soon {
+  background: var(--admin-accent-soft);
+  border-color: var(--admin-accent-border);
+  color: var(--admin-accent);
+}
+
+.lu-dday.is-future {
+  background: var(--color-surface-elevated);
+  border-color: var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.lu-dday.is-past {
+  background: var(--color-surface-elevated);
+  border-color: var(--color-border);
+  color: var(--color-text-tertiary);
+}
+
+/* 상품 정보 · 도매상품명 (일정별 병합 셀 — 행이 여러 개면 세로 중앙) */
+.lu-table--sched td.lu-sched__product,
+.lu-table--sched td.lu-sched__wholesale {
+  vertical-align: middle;
+  text-align: center;
+  white-space: normal;
+}
+
+.lu-sched__name {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.lu-sched__count {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--admin-accent-soft);
+  color: var(--admin-accent);
+  font-size: 10.5px;
+  font-weight: 700;
+  vertical-align: 1px;
+}
+
+.lu-sched__meta {
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  white-space: normal;
+}
+
+.lu-sched__wholesale {
+  color: var(--color-text);
+}
+
+/* 옵션 — 일정마다 다른 옵션 표시 ('' = 전체) */
+.lu-table--sched td.lu-sched__option {
+  white-space: normal;
+}
+
+.lu-sched__option-name {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface-elevated);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.lu-sched__option-all {
+  font-size: 11.5px;
+  color: var(--color-text-tertiary);
+}
+
+/* 메모 — 줄바꿈 허용 */
+.lu-table--sched td.lu-sched__memo {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- 행 관리 버튼 (수정 · 삭제) ---------- */
+.lu-table__actions {
+  width: 84px;
+}
+
+.lu-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-right: 2px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-tertiary);
+  font-size: 11px;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.lu-icon-btn:hover {
+  background: var(--color-surface-pressed);
+  color: var(--color-text);
+}
+
+.lu-icon-btn--danger:hover {
+  color: #ff453a;
+}
+
+.lu-btn--danger {
+  background: #ff453a;
+  color: #ffffff;
+}
+
+.lu-btn--danger:hover {
+  background: #e03a30;
+  color: #ffffff;
+}
+
+.lu-modal__dialog--sm {
+  max-width: 400px;
+}
+
+.lu-modal__message {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- 독립 툴바 (검색만 있는 화면) ---------- */
+.lu-panel__toolbar--standalone {
+  margin-bottom: var(--spacing-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+/* ---------- 상태 배지 · 상태 선택 메뉴 ---------- */
+.lu-select {
+  padding: 8px var(--spacing-md);
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 12.5px;
+  outline: none;
+}
+
+.lu-select:focus {
+  border-color: var(--admin-accent-border);
+}
+
+.lu-status-cell {
+  position: relative;
+  display: inline-block;
+}
+
+.lu-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.lu-status i {
+  font-size: 9px;
+  opacity: 0.7;
+}
+
+.lu-status--is-open {
+  background: var(--admin-status-open-soft);
+  border-color: var(--admin-status-open-border);
+  color: var(--admin-status-open);
+}
+
+.lu-status--is-progress {
+  background: var(--admin-status-progress-soft);
+  border-color: var(--admin-status-progress-border);
+  color: var(--admin-status-progress);
+}
+
+.lu-status--is-done {
+  background: var(--admin-status-done-soft);
+  border-color: var(--admin-status-done-border);
+  color: var(--admin-status-done);
+}
+
+.lu-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 20;
+  display: none;
+  min-width: 118px;
+  padding: var(--spacing-xs);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.lu-menu.is-open {
+  display: block;
+}
+
+.lu-menu__item {
+  display: block;
+  width: 100%;
+  padding: 5px;
+  border-radius: var(--radius-sm);
+  text-align: left;
+}
+
+.lu-menu__item:hover,
+.lu-menu__item.is-active {
+  background: var(--color-surface-elevated);
+}
+
+.lu-menu__item .lu-status {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ---------- 표 셀 보조 ---------- */
+.lu-table__clamp {
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lu-table__muted {
+  color: var(--color-text-secondary);
+}
+
+/* ---------- 추가 처리 사항 ---------- */
+.lu-task-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.lu-task {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+}
+
+.lu-task__check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-tertiary);
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.lu-task__check:hover {
+  color: var(--color-text);
+}
+
+.lu-task__check.is-done {
+  color: var(--admin-accent);
+}
+
+.lu-task__text {
+  font-size: 13px;
+  line-height: 20px;
+  word-break: break-word;
+}
+
+.lu-task__text.is-done {
+  color: var(--color-text-tertiary);
+  text-decoration: line-through;
+}
+
+.lu-task__empty {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+}
+
+.lu-task-add {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+}
+
+.lu-task-add .lu-form__input {
+  flex: 1;
+}
+
+.lu-task-add .lu-btn {
+  flex-shrink: 0;
+}
+
+/* ---------- 옵션 태그 (Chip) ---------- */
+.lu-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-sm);
+}
+
+.lu-chips:empty {
+  display: none;
+}
+
+.lu-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px 4px 10px;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--color-text);
+}
+
+.lu-chip__remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  color: var(--color-text-tertiary);
+  font-size: 9px;
+}
+
+.lu-chip__remove:hover {
+  background: var(--color-surface-pressed);
+  color: #ff453a;
+}
+
+/* ---------- 옵션별 수량 입력 ---------- */
+.lu-option-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-sm);
+}
+
+.lu-option-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.lu-option-row__name {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lu-option-row__input {
+  width: 100%;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 숫자 입력 스피너 제거 (좁은 셀에서도 레이아웃 유지) */
+.lu-option-row__input::-webkit-outer-spin-button,
+.lu-option-row__input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* ---------- 반품 등록 — 옵션 / 컬러 선택 (라디오) ---------- */
+.lu-option-row--select {
+  cursor: pointer;
+}
+
+.lu-option-row__radio {
+  justify-self: end;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--admin-accent);
+}
+
+.lu-form__notice {
+  padding: var(--spacing-md);
+  background: var(--color-surface-elevated);
+  border-radius: var(--radius-md);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+.lu-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--spacing-sm);
+}
+
+.lu-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- 재고 수량 표시 ---------- */
+.lu-table__num {
+  width: 110px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.lu-stock-qty {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lu-stock-qty.is-enough {
+  color: var(--admin-accent);
+}
+
+.lu-stock-qty.is-low {
+  color: var(--color-text);
+}
+
+.lu-stock-qty.is-out {
+  color: var(--admin-status-open);
+}
+
+/* ---------- 재고 표 — 옵션별 수량 (한 행에 합쳐 표시) ---------- */
+.lu-stock-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.lu-stock-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.lu-stock-opt__name {
+  color: var(--color-text-secondary);
+}
+
+.lu-stock-opt__divider {
+  color: var(--color-text-tertiary);
+}
+
+/* ---------- 재고 표 — 반품 재고 (고객별 ㄴ 표시) ---------- */
+.lu-stock-returns {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lu-stock-return {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.lu-stock-return__mark {
+  color: var(--color-text-tertiary);
+}
+
+.lu-stock-return__customer {
+  color: var(--color-text);
+}
+
+.lu-stock-return__option {
+  color: var(--color-text-secondary);
+}
+
+.lu-stock-return__sep {
+  color: var(--color-text-tertiary);
+}
+
+.lu-stock-return__qty {
+  color: var(--admin-accent);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 순수익 · 마진률 (흑자 = 라임 / 적자 = 주의색) ---------- */
+.lu-profit {
+  font-variant-numeric: tabular-nums;
+}
+
+.lu-profit.is-profit {
+  color: var(--admin-accent);
+  font-weight: 600;
+}
+
+.lu-profit.is-loss {
+  color: var(--admin-status-open);
+  font-weight: 600;
+}
+
+/* ---------- 이슈 상세 Drawer ---------- */
+.lu-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  justify-content: flex-end;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.lu-drawer__panel {
+  flex: 0 0 auto;                 /* 내용이 적어도 폭이 줄어들지 않도록 고정 */
+  display: flex;
+  flex-direction: column;
+  width: min(460px, 100%);
+  max-width: 460px;
+  background: var(--color-surface);
+  border-left: 1px solid var(--color-border);
+}
+
+.lu-drawer__head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg) var(--spacing-xl);
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.lu-drawer__heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.lu-drawer__eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+.lu-drawer__title {
+  margin-top: 2px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.lu-drawer__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.lu-drawer__close:hover {
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+}
+
+.lu-drawer__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-lg) var(--spacing-xl) var(--spacing-xl);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-scrollbar) transparent;
+}
+
+.lu-drawer__section {
+  padding-top: var(--spacing-lg);
+  margin-top: var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.lu-drawer__section-title {
+  margin-bottom: var(--spacing-sm);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.lu-drawer__text {
+  font-size: 13px;
+  line-height: 1.7;
+  word-break: break-word;
+}
+
+.lu-drawer__hint {
+  margin-top: var(--spacing-sm);
+  font-size: 11.5px;
+  color: var(--color-text-tertiary);
+}
+
+.lu-drawer__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--spacing-sm);
+}
+
+/* 상세 정보 목록 */
+.lu-detail__row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: 5px 0;
+}
+
+.lu-detail__row dt {
+  width: 76px;
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+}
+
+.lu-detail__row dd {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  word-break: break-word;
+}
+
+/* 운송장 번호 */
+.lu-invoice {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.lu-invoice__value {
+  padding: 6px var(--spacing-md);
+  background: var(--color-surface-elevated);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  word-break: break-all;
+}
+
+.lu-invoice__flash {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--admin-accent);
+}
+
+/* ============================================================
+   Cloudflare D1 연동 — 모드 표시 · API 설정 · 오류 화면
+   ============================================================ */
+
+/* 사이드바 하단 데이터 모드 배지 (D1 연결됨 / Mock 데이터) */
+.lu-sidebar__mode {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  margin: 0 var(--spacing-md) var(--spacing-sm);
+  padding: 3px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface-elevated);
+  color: var(--color-text-tertiary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.lu-sidebar__mode.is-connected {
+  border-color: var(--admin-accent-border);
+  background: var(--admin-accent-soft);
+  color: var(--admin-accent);
+}
+
+/* API 설정 모달 상태 메시지 (연결 테스트 결과) */
+.lu-settings__status {
+  margin-top: var(--spacing-md);
+  padding: 10px var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-elevated);
+  color: var(--color-text-secondary);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.lu-settings__status.is-ok {
+  border-color: var(--admin-accent-border);
+  background: var(--admin-accent-soft);
+  color: var(--admin-accent);
+}
+
+/* 데이터 조회 실패 화면 */
+.lu-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  max-width: 460px;
+  margin: 12vh auto 0;
+  padding: var(--spacing-xl);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.lu-error > i {
+  font-size: 26px;
+  color: var(--color-text-tertiary);
+}
+
+.lu-error__title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.lu-error__message {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+.lu-error__actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+}
+
+/* 데이터 로딩 표시 (진입 1회 로드 · 설정 변경 후 재조회 시) */
+.lu-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: 14vh var(--spacing-lg);
+  color: var(--color-text-tertiary);
+  font-size: 13px;
+}
+
+.lu-loading i {
+  font-size: 16px;
+}
+
+/* ============================================================
+   발주서 생성 페이지
+   ============================================================ */
+
+/* 입력 줄 — 에이블리 · 발주서 파일 · 고정값을 가로 한 줄로 배치 */
+.lu-po-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+}
+
+.lu-po-row > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* ---------- 에이블리 업로드 바 (항상 표시) ---------- */
+.lu-po-uploadbar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  height: 58px;                      /* 토글 요약(56px) + 테두리 2px 와 총 높이 통일 */
+  padding: 0 var(--spacing-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-sizing: border-box;
+}
+
+.lu-po-uploadbar__icon {
+  flex-shrink: 0;
+  font-size: 16px;
+  color: var(--admin-accent);
+}
+
+.lu-po-uploadbar__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.lu-po-uploadbar__label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lu-po-uploadbar__file {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- 접이식 토글 (발주서 파일 · 고정값) ---------- */
+.lu-po-toggle {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.lu-po-toggle__summary {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  height: 56px;                      /* 업로드 바와 높이 통일 */
+  padding: 0 var(--spacing-lg);
+  cursor: pointer;
+  list-style: none;
+  box-sizing: border-box;
+}
+
+.lu-po-toggle__summary::-webkit-details-marker {
+  display: none;
+}
+
+.lu-po-toggle__icon {
+  flex-shrink: 0;
+  font-size: 14px;
+  color: var(--admin-accent);
+}
+
+.lu-po-toggle__title {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lu-po-toggle__hint {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.lu-po-toggle__arrow {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  transition: transform var(--transition-fast);
+}
+
+.lu-po-toggle[open] .lu-po-toggle__arrow {
+  transform: rotate(180deg);
+}
+
+.lu-po-toggle__body {
+  padding: 0 var(--spacing-lg) var(--spacing-lg);
+}
+
+.lu-po-desc {
+  margin-bottom: var(--spacing-md);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--color-text-tertiary);
+}
+
+.lu-po-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.lu-po-fields {
+  display: grid;
+  gap: var(--spacing-md);
+}
+
+/* ---------- 변환 버튼 영역 ---------- */
+.lu-po-setup__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-md);
+  margin: var(--spacing-lg) 0;
+}
+
+.lu-po-notice {
+  margin-right: auto;
+  font-size: 12.5px;
+  color: var(--admin-status-open);
+}
+
+/* ---------- 결과 표 ---------- */
+.lu-po-result {
+  margin-top: var(--spacing-lg);
+}
+
+.lu-po-result__title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lu-po-table-wrap {
+  overflow-x: auto;
+}
+
+/* 결과 표 — 열 너비 조절 (고정 레이아웃 + colgroup) */
+.lu-table--po {
+  table-layout: fixed;
+}
+
+.lu-table--po th {
+  position: relative;   /* 너비 조절 손잡이 기준 */
+}
+
+.lu-table--po td[contenteditable] {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: text;
+  outline: none;
+}
+
+.lu-table--po td[contenteditable]:focus {
+  background: var(--color-surface-pressed);
+  box-shadow: inset 0 0 0 1px var(--admin-accent-border);
+}
+
+/* 열 너비 드래그 손잡이 (각 헤더 오른쪽 끝) */
+.lu-po-col-resize {
+  position: absolute;
+  top: 0;
+  right: -4px;
+  width: 9px;
+  height: 100%;
+  cursor: col-resize;
+  user-select: none;
+  z-index: 2;
+}
+
+.lu-po-col-resize:hover {
+  background: var(--admin-accent-border);
+}
+
+/* ---------- 발주서 표 — 체크박스 열 · 검색 숨김 ---------- */
+.lu-table--po th.lu-po-table__check,
+.lu-table--po td.lu-po-table__check {
+  width: 40px;
+  text-align: center;
+}
+
+.lu-po-table__check input {
+  cursor: pointer;
+  margin: 0;
+  vertical-align: middle;
+}
+
+.lu-table--po tr.is-hidden {
+  display: none;
+}
+
+/* ---------- 발주서 표 — 상품 블록별 교차 행 배경 (A상품 · B상품 · C상품 … 교차) ---------- */
+.lu-table--po tr.is-stripe td {
+  background: var(--admin-row-stripe);
+}
+
+/* 교차 행도 호버 시 구분되도록 발주서 표 호버를 한 단계 진하게 */
+.lu-table--po tbody tr:hover td {
+  background: var(--color-surface-pressed);
+}
+
+/* ---------- 상태 요약 칩 (검색창 오른쪽) ---------- */
+.lu-po-stats {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.lu-po-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 11.5px;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.lu-po-stat b {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.lu-po-stat.is-merge {
+  background: var(--admin-status-progress-soft);
+  border-color: var(--admin-status-progress-border);
+  color: var(--admin-status-progress);
+}
+
+.lu-po-stat.is-merge b {
+  color: var(--admin-status-progress);
+}
+
+.lu-po-stat.is-keep {
+  background: var(--admin-accent-soft);
+  border-color: var(--admin-accent-border);
+  color: var(--admin-accent);
+}
+
+.lu-po-stat.is-keep b {
+  color: var(--admin-accent);
+}
+
+.lu-po-stat.is-ok b {
+  color: var(--admin-accent);
+}
+
+.lu-po-stat.is-miss {
+  background: var(--admin-status-open-soft);
+  border-color: var(--admin-status-open-border);
+  color: var(--admin-status-open);
+}
+
+.lu-po-stat.is-miss b {
+  color: var(--admin-status-open);
+}
+
+/* ---------- 조건 삭제 모달 (상품 · 옵션 · 삭제할 목록 — 세로 배치) ---------- */
+.lu-del-dialog {
+  width: min(680px, 100%);
+  max-width: 680px;
+}
+
+.lu-del-label {
+  margin-bottom: var(--spacing-sm);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.lu-del-scroll {
+  height: 140px;
+  overflow-y: auto;
+  margin-bottom: var(--spacing-md);
+  padding: var(--spacing-xs);
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.lu-del-scroll--list {
+  height: 110px;
+}
+
+/* ---------- 재고 업데이트 확인 모달 (발주서 다운로드 전) ---------- */
+.lu-stock-update__dialog {
+  width: min(560px, 100%);
+  max-width: 560px;
+}
+
+.lu-stock-update {
+  max-height: 320px;
+  overflow-y: auto;
+  padding: var(--spacing-xs);
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.lu-stock-update__item {
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.lu-stock-update__item + .lu-stock-update__item {
+  border-top: 1px solid var(--color-border);
+}
+
+.lu-stock-update__head {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: 2px;
+}
+
+.lu-stock-update__name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.lu-stock-update__tag {
+  flex: 0 0 auto;
+  padding: 1px 7px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.lu-stock-update__tag.is-general {
+  background: var(--admin-accent-soft);
+  border-color: var(--admin-accent-border);
+  color: var(--admin-accent);
+}
+
+.lu-stock-update__tag.is-return {
+  background: var(--admin-status-open-soft);
+  border-color: var(--admin-status-open-border);
+  color: var(--admin-status-open);
+}
+
+.lu-stock-update__body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  font-size: 12.5px;
+  color: var(--color-text-secondary);
+}
+
+.lu-stock-update__change b {
+  margin-left: 2px;
+  font-weight: 700;
+  color: var(--admin-status-open);
+}
+
+/* 상품 (클릭하여 선택) */
+.lu-del-product {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  padding: 8px 10px;
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.lu-del-product:hover {
+  background: var(--color-surface-pressed);
+}
+
+.lu-del-product.is-active {
+  background: var(--admin-accent-soft);
+  box-shadow: inset 0 0 0 1px var(--admin-accent-border);
+}
+
+.lu-del-product__name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* 옵션 (체크박스) */
+.lu-del-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.lu-del-option:hover {
+  background: var(--color-surface-pressed);
+}
+
+.lu-del-option input {
+  flex-shrink: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.lu-del-count {
+  flex-shrink: 0;
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+}
+
+/* 목록에 추가 줄 */
+.lu-del-addrow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.lu-del-note {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+}
+
+.lu-del-addrow .lu-btn {
+  flex-shrink: 0;
+}
+
+/* 삭제할 목록 */
+.lu-del-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 7px 10px;
+  font-size: 13px;
+}
+
+.lu-del-item + .lu-del-item {
+  border-top: 1px solid var(--color-border);
+}
+
+.lu-del-item__text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lu-del-item__remove {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+}
+
+.lu-del-item__remove:hover {
+  background: var(--color-surface-pressed);
+  color: #ff453a;
+}
+
+.lu-del-hint {
+  padding: var(--spacing-md);
+  font-size: 12.5px;
+  color: var(--color-text-tertiary);
+}
+
+/* ---------- 발주정보 팝업 ---------- */
+.lu-summary-dialog {
+  width: min(980px, 100%);
+  max-width: 980px;
+}
+
+.lu-summary {
+  max-height: 46vh;
+  overflow-y: auto;
+  margin-bottom: var(--spacing-md);
+  padding: var(--spacing-md);
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.lu-summary__vendor + .lu-summary__vendor {
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.lu-summary__vendor h3 {
+  margin-bottom: var(--spacing-sm);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--admin-accent);
+}
+
+.lu-summary__product + .lu-summary__product {
+  margin-top: var(--spacing-md);
+}
+
+.lu-summary__product h4 {
+  margin-bottom: var(--spacing-xs);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lu-summary__product ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs) var(--spacing-lg);
+}
+
+.lu-summary__color {
+  display: flex;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--color-text-secondary);
+}
+
+.lu-summary__color b {
+  color: var(--color-text);
+}
+
+/* 오늘 픽업 예정인 교환건 강조 (라임 accent — Light / Dark 공통 토큰) */
+.lu-summary__color .lu-summary__pickup {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--admin-accent);
+}
+
+/* 발주 텍스트 · 오늘 픽업 목록 2단 배치 (좁은 화면은 1단) */
+.lu-summary__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.lu-summary__layout .lu-summary {
+  margin-bottom: 0;
+}
+
+/* 오늘 픽업 확인 패널 (읽기 전용) */
+.lu-pickup-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  max-height: 46vh;
+  overflow-y: auto;
+  padding: var(--spacing-md);
+  background: var(--admin-accent-soft);
+  border: 1px solid var(--admin-accent-border);
+  border-radius: var(--radius-md);
+}
+
+.lu-pickup-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 1px solid var(--admin-accent-border);
+}
+
+.lu-pickup-panel__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lu-pickup-panel__title i {
+  color: var(--admin-accent);
+}
+
+.lu-pickup-panel__date {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.lu-pickup-panel__count {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--admin-accent);
+  white-space: nowrap;
+}
+
+.lu-pickup-panel__groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.lu-pickup-panel__group + .lu-pickup-panel__group {
+  padding-top: var(--spacing-sm);
+  border-top: 1px solid var(--admin-accent-border);
+}
+
+.lu-pickup-panel__name {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.lu-pickup-panel__code {
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--color-text-tertiary);
+}
+
+.lu-pickup-panel__summary {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+.lu-pickup-panel__meta {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--color-text-secondary);
+}
+
+.lu-pickup-panel__options {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.lu-pickup-panel__option-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.lu-pickup-panel__branch {
+  font-size: 10.5px;
+  color: var(--color-text-tertiary);
+}
+
+.lu-pickup-panel__opt {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lu-pickup-panel__qty {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--admin-accent);
+  white-space: nowrap;
+}
+
+.lu-pickup-panel__memo {
+  margin-top: 2px;
+  padding-left: 16px;
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+}
+
+.lu-pickup-panel__empty {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.lu-pickup-panel__empty i {
+  color: var(--admin-accent);
+}
+
+@media (max-width: 900px) {
+  .lu-summary__layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lu-summary__empty {
+  font-size: 13px;
+  color: var(--color-text-tertiary);
+}
+
+.lu-table--po tr.is-miss td {
+  background: var(--admin-status-open-soft);
+}
+
+.lu-po-table__status {
+  width: 72px;
+  text-align: center;
+}
+
+.lu-po-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.lu-po-badge.is-ok {
+  background: var(--admin-accent-soft);
+  border: 1px solid var(--admin-accent-border);
+  color: var(--admin-accent);
+}
+
+.lu-po-badge.is-miss {
+  background: var(--admin-status-open-soft);
+  border: 1px solid var(--admin-status-open-border);
+  color: var(--admin-status-open);
+}
+
+
+/* ============================================================
+   정산 페이지
+   ============================================================ */
+
+/* 요약 (KPI 8개 + 반품 안내) */
+.lu-st-summary .lu-kpi-row {
+  margin-bottom: var(--spacing-sm);
+}
+
+.lu-st-note {
+  margin-bottom: var(--spacing-xl);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--color-text-tertiary);
+}
+
+/* 반품 행 — 순수익 계산 제외 표시 */
+.lu-table--po tr.is-return td {
+  background: var(--color-surface-elevated);
+}
+
+/* 상품명이 길어도 열 안에서 줄바꿈 (옆 열 침범 방지) */
+.lu-table--po td.lu-st-name {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+/* 상태 배지 — 합배송 · 반품 제외 */
+.lu-po-badge.is-merge {
+  background: var(--admin-status-progress-soft);
+  border: 1px solid var(--admin-status-progress-border);
+  color: var(--admin-status-progress);
+}
+
+.lu-po-badge.is-return {
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+/* 교환 모달 — 상태 선택 (입력창과 같은 폭) */
+.lu-select--block {
+  width: 100%;
+  padding: 9px var(--spacing-md);
+  font-size: 13px;
+}
+
+/* 교환 — 옵션 다중 선택 (체크박스 + 옵션별 수량) */
+.lu-option-row__check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.lu-option-row__check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--admin-accent);
+}
+
+/* 교환 가는날 · 교환 픽업날 — 포인트 컬러 */
+.lu-table__date {
+  color: var(--admin-accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   교환 — 캘린더 개요 · 오늘 픽업 · 상품별 그룹 카드
+   ============================================================ */
+
+/* ---------- 월간 캘린더 (공용) ---------- */
+.lu-mcal {
+  padding: var(--spacing-md);
+}
+
+.lu-mcal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-sm);
+}
+
+.lu-mcal__title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lu-mcal__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.lu-mcal__nav:hover {
+  background: var(--color-surface-pressed);
+  color: var(--color-text);
+}
+
+.lu-mcal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.lu-mcal__weekday {
+  padding: 4px 0;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-tertiary);
+}
+
+.lu-mcal__day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  min-height: 52px;
+  padding: 6px 2px 4px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+}
+
+.lu-mcal__day.is-empty {
+  visibility: hidden;
+}
+
+.lu-mcal__day:hover {
+  background: var(--color-surface-pressed);
+}
+
+.lu-mcal__day.is-today {
+  border: 1px solid var(--admin-accent-border);
+}
+
+.lu-mcal__day.is-selected {
+  background: var(--admin-accent-solid);
+  color: var(--admin-accent-on-solid);
+  font-weight: 700;
+}
+
+.lu-mcal__num {
+  font-size: 12.5px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.lu-mcal__marks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+}
+
+.lu-mcal__mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-text-secondary);
+}
+
+.lu-mcal__mark i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.lu-mcal__mark.is-going i {
+  background: var(--admin-accent);
+}
+
+.lu-mcal__mark.is-pickup i {
+  background: var(--admin-status-progress);
+}
+
+.lu-mcal__day.is-selected .lu-mcal__mark {
+  color: var(--admin-accent-on-solid);
+}
+
+.lu-mcal__day.is-selected .lu-mcal__mark i {
+  background: var(--admin-accent-on-solid);
+}
+
+/* ---------- 교환 레이아웃 ---------- */
+.lu-exchange-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 340px) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--spacing-lg);
+}
+
+.lu-exchange-calendar__toolbar {
+  justify-content: space-between;
+}
+
+.lu-exchange-calendar__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lu-exchange-calendar__title i {
+  color: var(--admin-accent);
+  font-size: 13px;
+}
+
+.lu-exchange-calendar__body {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding-bottom: var(--spacing-md);
+}
+
+.lu-exchange-today-btn {
+  padding: 5px 12px;
+  font-size: 12px;
+}
+
+.lu-exchange-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: 0 var(--spacing-md);
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.lu-exchange-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.lu-exchange-legend__item i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.lu-exchange-legend__item.is-going i {
+  background: var(--admin-accent);
+}
+
+.lu-exchange-legend__item.is-pickup i {
+  background: var(--admin-status-progress);
+}
+
+/* ---------- 오늘 픽업 ---------- */
+.lu-today {
+  margin-bottom: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  background: var(--admin-accent-soft);
+  border: 1px solid var(--admin-accent-border);
+  border-radius: var(--radius-lg);
+}
+
+.lu-today__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.lu-today__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.lu-today__title i {
+  color: var(--admin-accent);
+}
+
+.lu-today__date {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.lu-today__count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--admin-accent);
+}
+
+.lu-xtable {
+  overflow-x: auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.lu-xtable__header,
+.lu-xtable__group {
+  min-width: 900px;
+}
+
+.lu-xtable__header {
+  background: var(--color-surface-elevated);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.lu-xtable__header-row {
+  display: grid;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: 6px 12px;
+  color: var(--color-text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.lu-xtable__header-row--product {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.lu-xtable__option-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) 70px minmax(0, 0.9fr) 110px;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: 6px 12px;
+  border-bottom: 1px dashed var(--color-border);
+  color: var(--color-text-tertiary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.lu-xtable__group {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.lu-xtable__group:last-child {
+  border-bottom: none;
+}
+
+.lu-xtable__product {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: 10px 12px;
+  background: var(--color-surface-elevated);
+}
+
+.lu-xtable__name {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lu-xtable__code {
+  margin-left: 6px;
+  color: var(--color-text-tertiary);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.lu-xtable__summary {
+  display: block;
+  margin-top: 2px;
+  color: var(--color-text-secondary);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.lu-xtable__cell {
+  font-size: 12.5px;
+  color: var(--color-text);
+}
+
+.lu-xtable__options {
+  padding: 0 12px 6px;
+}
+
+.lu-xtable__option {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) 70px minmax(0, 0.9fr) 110px;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.lu-xtable__option:last-child {
+  border-bottom: none;
+}
+
+.lu-xtable__opt {
+  display: block;
+  padding-left: 4px;
+}
+
+.lu-xtable__opt-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lu-xtable__branch {
+  color: var(--color-text-tertiary);
+  font-size: 10.5px;
+}
+
+.lu-xtable__opt-name {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.lu-xtable__memo {
+  margin-top: 2px;
+  padding-left: 16px;
+  color: var(--color-text-tertiary);
+  font-size: 11px;
+}
+
+.lu-xtable__qty {
+  color: var(--admin-accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.lu-xtable__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.lu-today__late {
+  display: inline-block;
+  padding: 1px 6px;
+  background: var(--admin-status-open-soft);
+  border: 1px solid var(--admin-status-open-border);
+  border-radius: 999px;
+  color: var(--admin-status-open);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.lu-today__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: var(--spacing-md);
+  font-size: 12.5px;
+  color: var(--color-text-secondary);
+}
+
+.lu-today__empty i {
+  color: var(--admin-accent);
+}
+
+.lu-exchange-done {
+  padding: 4px 8px;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--admin-accent-border);
+  color: var(--admin-accent);
+  font-size: 11.5px;
+}
+
+.lu-exchange-done i {
+  margin-right: 4px;
+  font-size: 10px;
+}
+
+.lu-exchange-done:hover {
+  background: var(--admin-accent-solid);
+  color: var(--admin-accent-on-solid);
+}
+
+/* ---------- 날짜 패널 ---------- */
+.lu-exchange-day {
+  min-width: 0;
+}
+
+.lu-exchange-day__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg) var(--spacing-lg) var(--spacing-md);
+}
+
+.lu-exchange-day__date {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.lu-exchange-day__summary {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.lu-exchange-day__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex-shrink: 0;
+}
+
+.lu-exchange-day__tools .lu-panel__count {
+  margin-left: 0;
+}
+
+.lu-exchange-view {
+  display: inline-flex;
+  padding: 2px;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+}
+
+.lu-exchange-view__btn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--color-text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.lu-exchange-view__btn:hover {
+  color: var(--color-text);
+}
+
+.lu-exchange-view__btn.is-active {
+  background: var(--admin-accent-soft);
+  color: var(--admin-accent);
+}
+
+.lu-exchange-day .lu-panel__search {
+  max-width: 260px;
+}
+
+.lu-exchange-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.lu-exchange-filter {
+  padding: 5px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.lu-exchange-filter:hover {
+  color: var(--color-text);
+}
+
+.lu-exchange-filter.is-active {
+  background: var(--admin-accent-soft);
+  border-color: var(--admin-accent-border);
+  color: var(--admin-accent);
+}
+
+.lu-exchange-empty {
+  padding: var(--spacing-xl);
+}
+
+/* ---------- 상품별 그룹 카드 ---------- */
+.lu-exgroup {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.lu-exgroup:last-child {
+  border-bottom: none;
+}
+
+.lu-exgroup__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.lu-exgroup__name {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.lu-exgroup__code {
+  margin-left: 6px;
+  color: var(--color-text-tertiary);
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.lu-exgroup__meta {
+  margin-top: 2px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.lu-exgroup__count {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+
+.lu-exgroup__options {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--spacing-sm);
+}
+
+.lu-exgroup__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: 8px 0;
+  border-top: 1px dashed var(--color-border);
+}
+
+.lu-exgroup__row:first-child {
+  border-top: none;
+}
+
+.lu-exgroup__option-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lu-exgroup__option-name {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.lu-exgroup__qty {
+  color: var(--admin-accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.lu-extags {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.lu-extag {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.lu-extag.is-going {
+  background: var(--admin-accent-soft);
+  border: 1px solid var(--admin-accent-border);
+  color: var(--admin-accent);
+}
+
+.lu-extag.is-pickup {
+  background: var(--admin-status-progress-soft);
+  border: 1px solid var(--admin-status-progress-border);
+  color: var(--admin-status-progress);
+}
+
+.lu-exgroup__dates {
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+
+.lu-exgroup__memo {
+  margin-top: 3px;
+  color: var(--color-text-tertiary);
+  font-size: 11.5px;
+}
+
+.lu-exgroup__status {
+  flex-shrink: 0;
+}
+
+.lu-exgroup__actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.lu-exchange-undated {
+  margin-top: var(--spacing-lg);
+}
+
+.lu-exchange-undated__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lu-exchange-undated__title i {
+  color: var(--admin-status-open);
+  font-size: 12px;
+}
+
+@media (max-width: 1100px) {
+  .lu-exchange-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   재고정리 상품 (상품 유형 · 옵션별 도매정보 · 원본 재고 연동)
+   ============================================================ */
+
+/* 재고정리 옵션 표를 담기 위한 넓은 모달 */
+.lu-modal__dialog--wide {
+  width: min(1240px, 100%);
+  max-width: 1240px;
+}
+
+/* 상품 유형 전환 (일반 / 재고정리) */
+.lu-segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  margin-bottom: var(--spacing-xs);
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.lu-segmented__item {
+  padding: 6px 16px;
+  border-radius: calc(var(--radius-md) - 2px);
+  color: var(--color-text-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.lu-segmented__item.is-active {
+  background: var(--admin-accent-soft);
+  box-shadow: inset 0 0 0 1px var(--admin-accent-border);
+  color: var(--admin-accent);
+  font-weight: 600;
+}
+
+/* 상품 유형 전환 시 숨긴 필드가 display 규칙에 덮이지 않도록 */
+.lu-form__field[hidden],
+#lu-product-options-normal[hidden],
+#lu-product-options-clearance[hidden] {
+  display: none;
+}
+
+/* 옵션명 규칙 안내 */
+.lu-co-guide {
+  padding: var(--spacing-sm) var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
+  background: var(--admin-accent-soft);
+  border: 1px solid var(--admin-accent-border);
+  border-radius: var(--radius-md);
+  color: var(--admin-accent);
+  line-height: 1.7;
+}
+
+/* 재고정리 옵션 행 (옵션명 · 원본 상품 · 원본 옵션 · 도매상품명 · 도매거래처 · 판매가 · 원가 · 연동 재고) */
+#lu-product-options-clearance {
+  overflow-x: auto;
+}
+
+.lu-co-head,
+.lu-co-row {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.1fr) minmax(0, 1.6fr) minmax(0, 0.9fr)
+    minmax(0, 1.2fr) minmax(0, 1.2fr) 88px 88px 80px 28px;
+  gap: var(--spacing-xs);
+  align-items: center;
+  min-width: 1040px;
+}
+
+.lu-co-head {
+  padding: 0 2px 4px;
+  color: var(--color-text-tertiary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.lu-co-row {
+  padding: 4px 0;
+}
+
+.lu-co-row .lu-form__input,
+.lu-co-row .lu-select {
+  width: 100%;
+  min-width: 0;
+  padding: 7px var(--spacing-sm);
+  font-size: 12px;
+}
+
+.lu-co-stock {
+  color: var(--admin-accent);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lu-co-actions {
+  margin-top: var(--spacing-sm);
+}
+
+/* 배지 — 재고정리 · 연동 */
+.lu-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.lu-badge.is-clearance {
+  background: var(--admin-accent-soft);
+  border: 1px solid var(--admin-accent-border);
+  color: var(--admin-accent);
+}
+
+/* 상품정보 표 — 옵션별 도매정보 */
+.lu-opt-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lu-opt-meta__item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: baseline;
+}
+
+.lu-opt-meta__name {
+  font-size: 12px;
+  color: var(--color-text);
+}
+
+.lu-opt-meta__detail {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+}
+
+/* 발주서 — 재고정리 상품의 재고 부족(발주서 제외) */
+.lu-table--po tr.is-insufficient td {
+  background: var(--admin-status-open-soft);
+}
+
+.lu-po-badge.is-insufficient {
+  background: var(--admin-status-open-soft);
+  border: 1px solid var(--admin-status-open-border);
+  color: var(--admin-status-open);
+}
+
+

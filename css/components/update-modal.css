@@ -1,0 +1,185 @@
+/* ============================================================
+   AI Image Maker — UpdateModal 컴포넌트 스타일 (강제 업데이트 팝업)
+   테마 변수 사용 · 다크/라이트 공통 · 닫기 버튼 없음
+   ============================================================ */
+
+.um-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.um-modal__dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  width: min(420px, calc(100vw - 48px));
+  padding: var(--spacing-xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+}
+
+.um-modal__header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.um-modal__header i {
+  color: var(--color-text);
+  font-size: 16px;
+}
+
+.um-modal__header h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.um-modal__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.um-message {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+/* 버전 비교 */
+.um-versions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  background: var(--color-surface-elevated);
+  border-radius: var(--radius-md);
+  font-size: 12px;
+}
+
+.um-versions__label {
+  color: var(--color-text-tertiary);
+}
+
+.um-version-current {
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.um-versions__arrow {
+  color: var(--color-text-tertiary);
+  font-size: 10px;
+}
+
+.um-version-next {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+/* 릴리즈 노트 */
+.um-notes {
+  max-height: 140px;
+  overflow-y: auto;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 진행률 */
+.um-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.um-progress__track {
+  flex: 1;
+  height: 6px;
+  background: var(--color-surface-elevated);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.um-progress__fill {
+  width: 0;
+  height: 100%;
+  background: var(--color-text);
+  border-radius: 999px;
+  transition: width var(--transition-fast);
+}
+
+.um-progress__percent {
+  min-width: 38px;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+/* 오류 */
+.um-error {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #ff453a;
+  word-break: break-word;
+}
+
+/* 하단 버튼 */
+.um-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+}
+
+.um-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  background: var(--color-surface-elevated);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: color var(--transition-fast), background var(--transition-fast), opacity var(--transition-fast);
+}
+
+.um-btn:hover {
+  color: var(--color-text);
+}
+
+.um-btn--primary {
+  min-width: 96px;
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.um-btn--primary:hover {
+  color: var(--color-bg);
+  opacity: 0.85;
+}
+
+.um-btn:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.um-btn:disabled:hover {
+  opacity: 0.5;
+}
+
+.um-btn:focus-visible {
+  outline: 2px solid var(--color-text-tertiary);
+  outline-offset: 2px;
+}

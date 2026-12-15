@@ -1,0 +1,171 @@
+/* ============================================================
+   AI Image Maker — ConfirmModal 컴포넌트 스타일 (확인 팝업)
+   테마 변수 사용 · 다크/라이트 공통
+   ============================================================ */
+
+.cm-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.cm-modal__dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  width: min(420px, calc(100vw - 48px));
+  max-height: min(84vh, 720px);
+  padding: var(--spacing-xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+}
+
+.cm-modal__header h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cm-modal__header h2 i {
+  color: #ff9f0a;
+  font-size: 14px;
+}
+
+.cm-modal__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.cm-message {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+/* 요약 3칸 */
+.cm-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-sm);
+}
+
+.cm-summary__item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: var(--spacing-md);
+  background: var(--color-surface-elevated);
+  border-radius: var(--radius-md);
+}
+
+.cm-summary__label {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+}
+
+.cm-summary__value {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* 대상 목록 */
+.cm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 180px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+.cm-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.cm-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+}
+
+.cm-list li {
+  padding: 6px 10px;
+  background: var(--color-surface-elevated);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cm-list__more {
+  text-align: center;
+  color: var(--color-text-tertiary);
+}
+
+.cm-note {
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--color-text-tertiary);
+}
+
+/* 하단 버튼 */
+.cm-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+}
+
+.cm-btn {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  background: var(--color-surface-elevated);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: color var(--transition-fast), background var(--transition-fast), opacity var(--transition-fast);
+}
+
+.cm-btn:hover {
+  color: var(--color-text);
+}
+
+.cm-btn--primary {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.cm-btn--primary:hover {
+  color: var(--color-bg);
+  opacity: 0.85;
+}
+
+.cm-btn--primary.is-danger {
+  background: #ff453a;
+  color: #ffffff;
+}
+
+.cm-btn--primary.is-danger:hover {
+  color: #ffffff;
+  opacity: 0.9;
+}
+
+.cm-btn:focus-visible {
+  outline: 2px solid var(--color-text-tertiary);
+  outline-offset: 2px;
+}

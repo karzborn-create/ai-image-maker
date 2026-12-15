@@ -1,0 +1,415 @@
+/* ============================================================
+   AI Image Maker — ProductInfo 컴포넌트 스타일 ([상품정보] 고정 탭)
+   상품 이미지 · 도매거래처명 · 프롬프트 · 상품명 결과
+   (이미지 목록은 image-maker.css의 .im-attach__* 클래스를 재사용)
+   ============================================================ */
+
+.im-product-info {
+  display: flex;
+  gap: var(--spacing-lg);
+  flex: 1;
+  min-height: 0;
+}
+
+/* 상품 이미지 넘버 배지 (이미지 제작 화면과 달리 무채색) */
+.im-pi-attach .im-attach__num {
+  background: var(--color-surface-pressed);
+  color: var(--color-text);
+  text-shadow: none;
+}
+
+/* 오른쪽 — 입력 + 결과 패널 */
+.im-pi-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--spacing-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.im-pi-main::-webkit-scrollbar {
+  width: 6px;
+}
+
+.im-pi-main::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+/* 접이식 카드 (프롬프트 — 거의 바뀌지 않으므로 기본 접힘) */
+.im-pi-collapse {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-elevated);
+  overflow: hidden;
+}
+
+.im-pi-collapse__toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  padding: 12px var(--spacing-md);
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  user-select: none;
+  transition: background var(--transition-fast);
+}
+
+.im-pi-collapse__toggle:hover {
+  background: var(--color-surface-pressed);
+}
+
+.im-pi-collapse__toggle > i:first-child {
+  color: var(--color-text-tertiary);
+  font-size: 13px;
+}
+
+.im-pi-collapse__chevron {
+  margin-left: auto;
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+  transition: transform var(--transition-fast);
+}
+
+.im-pi-collapse__toggle.is-open .im-pi-collapse__chevron {
+  transform: rotate(180deg);
+}
+
+.im-pi-collapse__body {
+  padding: 2px var(--spacing-md) var(--spacing-md);
+}
+
+.im-pi-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.im-pi-vendor,
+.im-pi-prompt {
+  width: 100%;
+  padding: 10px var(--spacing-md);
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.im-pi-vendor:focus,
+.im-pi-prompt:focus {
+  outline: none;
+  border-color: var(--color-text-tertiary);
+}
+
+.im-pi-prompt {
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* 상품명 생성 버튼 (무채색 강조 — 밝은 버튼) */
+.im-pi-generate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: 12px var(--spacing-lg);
+  border-radius: var(--radius-md);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 14px;
+  font-weight: 600;
+  transition: opacity var(--transition-fast);
+}
+
+.im-pi-generate:hover {
+  opacity: 0.85;
+}
+
+.im-pi-generate:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.im-pi-status {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.im-pi-status.is-error {
+  color: #ff453a;
+}
+
+/* ---------- 결과 영역 (항상 표시 · 상품명 5개 슬롯) ---------- */
+
+.im-pi-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.im-pi-results__head {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.im-pi-results__head h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.im-pi-results__head h2 i {
+  color: var(--color-text-tertiary);
+  font-size: 14px;
+}
+
+.im-pi-copy-all {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 5px 10px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.im-pi-copy-all:hover {
+  background: var(--color-surface-pressed);
+  color: var(--color-text);
+}
+
+.im-pi-copy-all:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.im-pi-copy-all:disabled:hover {
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+}
+
+.im-pi-copy-all i {
+  font-size: 11px;
+}
+
+.im-pi-names {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  list-style: none;
+}
+
+.im-pi-name {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* 생성 전 빈 슬롯 */
+.im-pi-name.is-empty {
+  background: transparent;
+  border-style: dashed;
+}
+
+.im-pi-name.is-empty .im-pi-name__num {
+  color: var(--color-text-tertiary);
+}
+
+.im-pi-name.is-empty .im-pi-name__text {
+  color: var(--color-text-tertiary);
+}
+
+.im-pi-name__num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-surface-pressed);
+  color: var(--color-text);
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.im-pi-name__text {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--color-text);
+  word-break: break-all;
+}
+
+.im-pi-name__copy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-tertiary);
+  font-size: 13px;
+  flex-shrink: 0;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.im-pi-name__copy:hover {
+  background: var(--color-surface-pressed);
+  color: var(--color-text);
+}
+
+/* ---------- 마진 계산 영역 (오른쪽) ---------- */
+
+.im-pi-margin {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  width: 300px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  padding: var(--spacing-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.im-pi-margin::-webkit-scrollbar {
+  width: 6px;
+}
+
+.im-pi-margin::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+.im-pi-margin__title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.im-pi-margin__title i {
+  color: var(--color-text-tertiary);
+  font-size: 14px;
+}
+
+.im-pi-cost,
+.im-pi-price {
+  width: 100%;
+  padding: 10px var(--spacing-md);
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.im-pi-cost:focus,
+.im-pi-price:focus {
+  outline: none;
+  border-color: var(--color-text-tertiary);
+}
+
+.im-pi-margin__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  list-style: none;
+}
+
+.im-pi-margin__list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.im-pi-margin__value {
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.im-pi-margin__result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  margin-top: auto;
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-border);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.im-pi-margin__total {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.im-pi-margin__total.is-negative {
+  color: #ff453a;
+}
+
+/* 마진율 (순수익 ÷ 판매가 × 100) */
+.im-pi-margin__rate-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.im-pi-margin__rate {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.im-pi-margin__rate.is-negative {
+  color: #ff453a;
+}
+
+.im-pi-margin__formula {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--color-text-tertiary);
+}

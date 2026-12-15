@@ -1,0 +1,244 @@
+About
+Edit images with the selected GPT Image 2.6 model.
+
+1. Calling the API
+#
+Install the client
+#
+The client provides a convenient way to interact with the model API.
+
+npm install --save @fal-ai/client
+Migrate to @fal-ai/client
+The @fal-ai/serverless-client package has been deprecated in favor of @fal-ai/client. Install the new package and update your imports — see client setup.
+
+Setup your API Key
+#
+Set FAL_KEY as an environment variable in your runtime.
+
+export FAL_KEY="YOUR_API_KEY"
+Submit a request
+#
+The client API handles the API submit protocol. It will handle the request status updates and return the result when the request is completed.
+
+import { fal } from "@fal-ai/client";
+
+const result = await fal.subscribe("openai/gpt-image-2.6/sunburst/edit", {
+  input: {
+    prompt: "Same workers, same beam, same lunch boxes - but they're all on their phones now. One is taking a selfie. One is on a call looking annoyed. Same danger, new priorities. A hard hat has AirPods.",
+    image_urls: ["https://v3b.fal.media/files/b/0a8691af/9Se_1_VX1wzTjjTOpWbs9_bb39c2eb-1a41-4749-b1d0-cf134abc8bbf.png"]
+  },
+  logs: true,
+  onQueueUpdate: (update) => {
+    if (update.status === "IN_PROGRESS") {
+      update.logs.map((log) => log.message).forEach(console.log);
+    }
+  },
+});
+console.log(result.data);
+console.log(result.requestId);
+2. Authentication
+#
+The API uses an API Key for authentication. It is recommended you set the FAL_KEY environment variable in your runtime when possible.
+
+API Key
+#
+In an environment where you cannot set environment variables, you can configure the API key manually on the client.
+import { fal } from "@fal-ai/client";
+
+fal.config({
+  credentials: "YOUR_FAL_KEY"
+});
+Protect your API Key
+When running code on the client-side (e.g. in a browser, mobile app or GUI applications), make sure to not expose your FAL_KEY. Instead, use a server-side proxy to make requests to the API. For more information, check out our server-side integration guide.
+
+3. Queue
+#
+Long-running requests
+For long-running requests, such as training jobs or models with slower inference times, it is recommended to check the Queue status and rely on Webhooks instead of blocking while waiting for the result.
+
+Submit a request
+#
+The client API provides a convenient way to submit requests to the model.
+
+import { fal } from "@fal-ai/client";
+
+const { request_id } = await fal.queue.submit("openai/gpt-image-2.6/sunburst/edit", {
+  input: {
+    prompt: "Same workers, same beam, same lunch boxes - but they're all on their phones now. One is taking a selfie. One is on a call looking annoyed. Same danger, new priorities. A hard hat has AirPods.",
+    image_urls: ["https://v3b.fal.media/files/b/0a8691af/9Se_1_VX1wzTjjTOpWbs9_bb39c2eb-1a41-4749-b1d0-cf134abc8bbf.png"]
+  },
+  webhookUrl: "https://optional.webhook.url/for/results",
+});
+Fetch request status
+#
+You can fetch the status of a request to check if it is completed or still in progress.
+
+import { fal } from "@fal-ai/client";
+
+const status = await fal.queue.status("openai/gpt-image-2.6/sunburst/edit", {
+  requestId: "764cabcf-b745-4b3e-ae38-1200304cf45b",
+  logs: true,
+});
+Get the result
+#
+Once the request is completed, you can fetch the result. See the Output Schema for the expected result format.
+
+import { fal } from "@fal-ai/client";
+
+const result = await fal.queue.result("openai/gpt-image-2.6/sunburst/edit", {
+  requestId: "764cabcf-b745-4b3e-ae38-1200304cf45b"
+});
+console.log(result.data);
+console.log(result.requestId);
+4. Files
+#
+Some attributes in the API accept file URLs as input. Whenever that's the case you can pass your own URL or a Base64 data URI.
+
+Data URI (base64)
+#
+You can pass a Base64 data URI as a file input. The API will handle the file decoding for you. Keep in mind that for large files, this alternative although convenient can impact the request performance.
+
+Hosted files (URL)
+#
+You can also pass your own URLs as long as they are publicly accessible. Be aware that some hosts might block cross-site requests, rate-limit, or consider the request as a bot.
+
+Uploading files
+#
+We provide a convenient file storage that allows you to upload files and use them in your requests. You can upload files using the client API and use the returned URL in your requests.
+
+import { fal } from "@fal-ai/client";
+
+const file = new File(["Hello, World!"], "hello.txt", { type: "text/plain" });
+const url = await fal.storage.upload(file);
+Auto uploads
+The client will auto-upload the file for you if you pass a binary object (e.g. File, Data).
+
+Read more about file handling in our file upload guide.
+
+5. Schema
+#
+Input
+#
+prompt string
+The prompt for image generation
+
+image_urls list<string>
+The URLs of the images to use as a reference for the generation. A maximum of 16 images are allowed.
+
+mask_url string
+Mask image URL. White marks regions to edit and black marks regions to keep.
+
+markup_image_url string
+Transparent PNG containing only annotations (circles, arrows, notes) that guide the edit of the first image. Must match the first image's dimensions. Cannot be combined with mask_url. Reference images are sent unmodified when set.
+
+image_size ImageSize | Enum
+The size of the generated image. Use 'auto' to infer from input images. Default value: auto
+
+Possible enum values: square_hd, square, portrait_4_3, portrait_16_9, landscape_4_3, landscape_16_9, auto
+
+Note: For custom image sizes, you can pass the width and height as an object:
+
+"image_size": {
+  "width": 1280,
+  "height": 720
+}
+background BackgroundEnum
+Background for the generated image Default value: "auto"
+
+Possible enum values: auto, transparent, opaque
+
+quality QualityEnum
+Rendering quality for the generated image. For SVG output it controls the reference image used to create the vector. Default value: "high"
+
+Possible enum values: auto, low, medium, high
+
+reasoning_effort ReasoningEffortEnum
+How much reasoning the model spends before generating. Higher settings increase detail, latency, and token usage. Default value: "high"
+
+Possible enum values: low, medium, high, xhigh, max
+
+num_images integer
+Number of images to generate. Must be 1 for SVG output. For GIF output, all frames of all outputs share the request's pixel budget. Default value: 1
+
+output_format OutputFormatEnum
+Output format for the images. 'gif' returns an animation. Default value: "png"
+
+Possible enum values: jpeg, png, webp, gif
+
+output_compression integer
+Compression level from 0 to 100. Only supported when output_format is 'jpeg' or 'webp'.
+
+frame_count integer
+GIF only: number of frames. image_size applies to each frame; reduce size or count if the request exceeds the pixel budget. Default value: 9
+
+frame_duration_ms integer
+GIF only: milliseconds per frame, rounded to 10 ms. Default value: 200
+
+sync_mode boolean
+If True, the media will be returned as a data URI and the output data won't be available in the request history.
+
+enable_safety_checker boolean
+Authorized callers may set false to request relaxed screening. Default value: true
+
+{
+  "prompt": "Same workers, same beam, same lunch boxes - but they're all on their phones now. One is taking a selfie. One is on a call looking annoyed. Same danger, new priorities. A hard hat has AirPods.",
+  "image_urls": [
+    "https://v3b.fal.media/files/b/0a8691af/9Se_1_VX1wzTjjTOpWbs9_bb39c2eb-1a41-4749-b1d0-cf134abc8bbf.png"
+  ],
+  "image_size": "auto",
+  "background": "auto",
+  "quality": "high",
+  "reasoning_effort": "high",
+  "num_images": 1,
+  "output_format": "png",
+  "frame_count": 9,
+  "frame_duration_ms": 200,
+  "enable_safety_checker": true
+}
+Output
+#
+images list<ImageFile>
+The generated images.
+
+{
+  "images": [
+    {
+      "height": 1024,
+      "file_name": "yUt7tifLSbg1WzWWgfj2o.png",
+      "url": "https://v3b.fal.media/files/b/0a8691b0/yUt7tifLSbg1WzWWgfj2o.png",
+      "content_type": "image/png",
+      "width": 1024
+    }
+  ]
+}
+Other types
+#
+ImageSize
+#
+width integer
+The width of the generated image. Default value: 512
+
+height integer
+The height of the generated image. Default value: 512
+
+ImageFile
+#
+url string
+The URL where the file can be downloaded from.
+
+content_type string
+The mime type of the file.
+
+file_name string
+The name of the file. It will be auto-generated if not provided.
+
+file_size integer
+The size of the file in bytes.
+
+width integer
+The width of the image
+
+height integer
+The height of the image
+
+Related Models
