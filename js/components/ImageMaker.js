@@ -1062,6 +1062,8 @@
       attachEl.addEventListener('drop', (e) => {
         e.preventDefault();
         attachEl.classList.remove('is-dragover');
+        // 실제 파일 드롭일 때만 첨부 추가 (내부 드래그 순서 변경은 SortableJS가 처리)
+        if (!e.dataTransfer || !e.dataTransfer.types.includes('Files')) return;
         this._addFiles(tabId, Array.from(e.dataTransfer.files));
       });
 
