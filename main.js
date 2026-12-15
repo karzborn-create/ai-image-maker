@@ -24,6 +24,7 @@ function createWindow() {
     minWidth: 1024,
     minHeight: 640,
     backgroundColor: '#000000',
+    icon: path.join(__dirname, 'logo.png'),
     title: 'AI Image Maker',
     autoHideMenuBar: true,
     webPreferences: {

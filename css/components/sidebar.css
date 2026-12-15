@@ -35,8 +35,10 @@
 }
 
 .sidebar__logo-icon {
-  font-size: 20px;
-  color: var(--color-text);
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
   flex-shrink: 0;
 }
 

@@ -84,7 +84,7 @@
       return (
         '<header class="lu-sidebar__header">' +
           '<div class="lu-sidebar__logo">' +
-            '<i class="fa-solid fa-chart-line lu-sidebar__logo-icon" aria-hidden="true"></i>' +
+            '<img src="logo.png" alt="" class="lu-sidebar__logo-icon">' +
             '<span class="lu-sidebar__title">러비니 어드민</span>' +
           '</div>' +
         '</header>' +

@@ -1,6 +1,6 @@
 {
   "name": "ai-image-maker",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "AI 의류 쇼핑몰 이미지 제작 · 관리 데스크톱 앱",
   "main": "main.js",
   "scripts": {
@@ -28,6 +28,7 @@
     "files": [
       "main.js",
       "preload.js",
+      "logo.png",
       "index.html",
       "css/**/*",
       "js/**/*",
@@ -38,6 +39,7 @@
       "package.json"
     ],
     "win": {
+      "icon": "logo.png",
       "target": "nsis"
     },
     "nsis": {

@@ -48,8 +48,11 @@ body.lu-admin-mode #content {
 }
 
 .lu-sidebar__logo-icon {
-  font-size: 18px;
-  color: var(--admin-accent);
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
 }
 
 .lu-sidebar__title {
