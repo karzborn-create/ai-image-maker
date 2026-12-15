@@ -2,8 +2,8 @@
    AI Image Maker — fal.ai 서비스
    - fal.ai Queue API: 제출 → 상태 폴링 → 결과 조회
    - 웹: Cloudflare Worker(/fal/*) 프록시 경유 / Electron: AppBridge.fal()
-   - 이미지 생성([이미지 제작]) 전용
-     (상품명·프롬프트 생성은 기존 Replicate 연결을 그대로 사용)
+   - 이미지 생성([이미지 제작]) · 상품명 생성([상품정보] openrouter/router/vision)
+     (프롬프트 일괄 생성은 기존 Replicate 연결을 그대로 사용)
    ============================================================ */
 (function () {
   'use strict';
@@ -271,6 +271,31 @@
     return null;
   }
 
+  /* ============================================================
+     비전 모델 목록 (openrouter/router/vision 용)
+     - GET https://openrouter.ai/api/v1/models (인증 불필요 · CORS *)
+     - 이미지 입력 + 텍스트 출력 모델만, Batch 전용(':batch') 제외
+     - OpenRouter에 새 모델이 추가되면 별도 코드 수정 없이 자동 반영
+     ============================================================ */
+  const OPENROUTER_MODELS_URL = 'https://openrouter.ai/api/v1/models';
+
+  /** fal openrouter/router/vision 에서 선택할 수 있는 모델 [{ id, name }] */
+  async function visionModels() {
+    const res = await fetch(OPENROUTER_MODELS_URL);
+    if (!res.ok) throw new Error('모델 목록을 불러오지 못했습니다. (' + res.status + ')');
+
+    const data = await res.json();
+    const list = Array.isArray(data && data.data) ? data.data : [];
+    return list
+      .filter((m) => {
+        const arch = (m && m.architecture) || {};
+        const inputs = Array.isArray(arch.input_modalities) ? arch.input_modalities : [];
+        const outputs = Array.isArray(arch.output_modalities) ? arch.output_modalities : [];
+        return inputs.indexOf('image') !== -1 && outputs.indexOf('text') !== -1 && !/:batch$/.test(m.id);
+      })
+      .map((m) => ({ id: m.id, name: m.name || m.id }));
+  }
+
   /** 결과 JSON → 이미지 URL 배열 ({ images: [{ url }] }) */
   function imageUrls(result) {
     const data = result || {};
@@ -288,6 +313,7 @@
     run: run,
     uploadBlob: uploadBlob,
     billingCostUsd: billingCostUsd,
-    imageUrls: imageUrls
+    imageUrls: imageUrls,
+    visionModels: visionModels
   };
 })();

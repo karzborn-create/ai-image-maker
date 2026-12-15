@@ -29,7 +29,7 @@
   const ATTACH_JPEG_QUALITY = 0.9;
 
   /* 대량생성 동시 요청 수 (기준이미지 + 참고이미지 페어 요청) */
-  const BATCH_CONCURRENCY = 3;
+  const BATCH_CONCURRENCY = 10;
 
   /* ============================================================
      모델별 이미지 1장 생성 가격 (USD) — fal.ai 공식 가격표 기준
@@ -291,7 +291,6 @@
       // 상품정보 탭 컴포넌트 (상품 이미지 선택 · 도매거래처명 · 프롬프트 · 상품명 생성)
       this.productInfo = new window.App.ProductInfo(this.productWorkspaceEl, {
         workspaceId: this.workspaceId,
-        request: (url, method, body, token) => this._replicateRequest(url, method, body, token),
         onPickWorkspaceImage: (tabId) => this._openWsImagePicker(tabId),
         onSave: () => this._scheduleSave()
       });
@@ -2188,24 +2187,6 @@
       } catch (err) {
         return this._readAsDataURL(file);
       }
-    }
-
-    /** Replicate API 요청 (Electron: 메인 프로세스 브리지 / 웹: fetch + Worker)
-     *  — 상품정보 탭(상품명 생성)이 계속 Replicate를 사용하므로 유지 */
-    async _replicateRequest(url, method, body, token) {
-      if (window.AppBridge && window.AppBridge.isElectron) {
-        return window.AppBridge.replicate(url, method, body, token);
-      }
-
-      const headers = { 'Content-Type': 'application/json' };
-      if (token) headers.Authorization = 'Bearer ' + token;
-      const res = await fetch(url, {
-        method,
-        headers,
-        body: body === undefined || body === null ? undefined : JSON.stringify(body)
-      });
-      const data = await res.json().catch(() => ({}));
-      return { ok: res.ok, status: res.status, data };
     }
 
     /** 생성 상태 메시지 표시 */

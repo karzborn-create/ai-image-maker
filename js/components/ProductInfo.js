@@ -2,23 +2,21 @@
    AI Image Maker — ProductInfo 컴포넌트 ([상품정보] 고정 탭)
    - 상품 이미지 선택 (작업영역 이미지 / 직접 첨부) · 순서 변경 · 삭제
    - 도매거래처명 · 프롬프트 입력
-   - google/gemini-3.5-flash 로 상품명 후보 5개 생성
+   - fal.ai openrouter/router/vision 으로 상품명 후보 5개 생성
    ============================================================ */
 (function () {
   'use strict';
 
-  /* 상품명 생성 모델 (Replicate) */
-  const MODEL_SLUG = 'google/gemini-3.5-flash';
+  /* 상품명 생성 (fal.ai — OpenRouter 비전 라우터) */
+  const ENDPOINT_ID = 'openrouter/router/vision';
+  const DEFAULT_MODEL = 'google/gemini-3.5-flash';
+  const MODEL_KEY = 'ai-image-maker-pi-model'; // 선택한 모델 저장 키
   const NAME_COUNT = 5;                    // 생성할 상품명 후보 개수
   const MAX_IMAGES = 10;                   // 모델 이미지 입력 한도
   const MAX_IMAGE_BYTES = 7 * 1024 * 1024; // 이미지 1장 최대 용량 (7MB)
 
   /* Blob 저장 키 — 이미지 제작 탭 첨부와 동일한 규칙 (tabId 자리에 상품정보 탭 ID) */
   const STORAGE_TAB_ID = 'tab-product';
-
-  /* Replicate 설정 저장 키 (이미지 제작 탭과 공용) */
-  const REPLICATE_URL_KEY = 'ai-image-maker-replicate-url';
-  const REPLICATE_TOKEN_KEY = 'ai-image-maker-replicate-token';
 
   /* 프롬프트 첫 줄 접두어 — 입력한 도매상품명이 자동으로 들어갑니다 */
   const PROMPT_NAME_PREFIX = '도매상품명: ';
@@ -79,6 +77,7 @@
       this.fileInput = this.rootEl.querySelector('.im-pi-file');
       this.listEl = this.rootEl.querySelector('.im-pi-list');
       this.vendorEl = this.rootEl.querySelector('.im-pi-vendor');
+      this.modelEl = this.rootEl.querySelector('.im-pi-model');
       this.promptEl = this.rootEl.querySelector('.im-pi-prompt');
       this.generateBtn = this.rootEl.querySelector('.im-pi-generate');
       this.statusEl = this.rootEl.querySelector('.im-pi-status');
@@ -96,6 +95,7 @@
       this._renderNames(); // 빈 슬롯 5개를 미리 표시
       this._updateMargin();
       this._bindEvents();
+      this._loadModels();  // 모델 목록을 실시간으로 불러와 채움
     }
 
     /** 상품정보 탭 화면 HTML */
@@ -124,6 +124,11 @@
           '</section>' +
 
           '<section class="im-pi-main">' +
+            '<label class="im-pi-field">' +
+              '<span class="im-generate__label">상품명 생성 모델</span>' +
+              '<select class="im-pi-model"></select>' +
+            '</label>' +
+
             '<label class="im-pi-field">' +
               '<span class="im-generate__label">도매상품명</span>' +
               '<input type="text" class="im-pi-vendor" placeholder="예: 도매처에서 받은 상품명" autocomplete="off">' +
@@ -266,6 +271,11 @@
         this._save();
       });
       this.promptEl.addEventListener('input', () => this._save());
+
+      // 모델 선택 저장
+      this.modelEl.addEventListener('change', () => {
+        window.App.Storage.set(MODEL_KEY, this.modelEl.value);
+      });
 
       // 상품명 생성 · 복사
       this.generateBtn.addEventListener('click', () => this._generate());
@@ -447,17 +457,31 @@
       this._renderImages();
     }
 
-    /** Replicate API 주소 (이미지 제작 화면과 동일한 전역 설정 사용) */
-    _apiBase() {
-      let base = (window.App.Storage.get(REPLICATE_URL_KEY, '') || '').trim().replace(/\/+$/, '');
-      if (!base && window.AppBridge && window.AppBridge.isElectron) {
-        base = 'https://api.replicate.com'; // Electron: 메인 프로세스가 직접 호출
+    /** 저장된 모델을 먼저 표시한 뒤, fal(OpenRouter) 비전 모델 목록을 실시간으로 불러와 채움 */
+    async _loadModels() {
+      const saved = window.App.Storage.get(MODEL_KEY, DEFAULT_MODEL) || DEFAULT_MODEL;
+      this._renderModelOptions([{ id: saved, name: saved }], saved);
+
+      if (!window.App.Fal || typeof window.App.Fal.visionModels !== 'function') return;
+      try {
+        const models = await window.App.Fal.visionModels();
+        if (models.length === 0) return;
+
+        const current = this.modelEl.value || saved;
+        const has = models.some((m) => m.id === current);
+        const list = has ? models : [{ id: current, name: current }].concat(models);
+        this._renderModelOptions(list, current);
+      } catch (e) {
+        // 목록 조회 실패 → 저장된 모델만 유지
       }
-      return base;
     }
 
-    _token() {
-      return (window.App.Storage.get(REPLICATE_TOKEN_KEY, '') || '').trim();
+    _renderModelOptions(models, selected) {
+      this.modelEl.innerHTML = models
+        .map((m) => '<option value="' + escapeHtml(m.id) + '">' +
+          escapeHtml(m.name + ' (' + m.id + ')') + '</option>')
+        .join('');
+      this.modelEl.value = selected;
     }
 
     /** 전송용 프롬프트 — 입력한 프롬프트 뒤에 예시 상품명 목록을 붙임 (textarea 값은 건드리지 않음) */
@@ -491,9 +515,9 @@
         return;
       }
 
-      const apiBase = this._apiBase();
-      if (!apiBase) {
-        this._setStatus('Worker 주소가 없습니다. [이미지 제작] 탭의 API 연결 설정에서 입력해주세요.', true);
+      const fal = window.App.Fal;
+      if (!fal || !fal.isConfigured()) {
+        this._setStatus('fal.ai 연결이 설정되지 않았습니다. [이미지 제작] 탭의 API 연결 설정에서 fal.ai API 키 또는 Worker 주소를 입력해주세요.', true);
         return;
       }
 
@@ -503,14 +527,15 @@
 
       try {
         const dataUris = await Promise.all(images.map((img) => this._readAsDataURL(img.file)));
-        const output = await this._runPrediction(apiBase, this._token(), {
+        const result = await fal.run(ENDPOINT_ID, {
+          image_urls: dataUris,
           prompt: this._buildPrompt(),
-          images: dataUris,
-          system_instruction: this._systemInstruction(),
-          thinking_level: 'low'
+          system_prompt: this._systemInstruction(),
+          model: this.modelEl.value || DEFAULT_MODEL,
+          temperature: 1
         });
 
-        const names = this._parseNames(this._extractText(output));
+        const names = this._parseNames(result && result.output ? result.output : '');
         if (names.length === 0) throw new Error('상품명을 받지 못했습니다. 프롬프트를 바꿔 다시 시도해보세요.');
 
         this.names = names;
@@ -523,59 +548,6 @@
         this._busy = false;
         this.generateBtn.disabled = false;
       }
-    }
-
-    /** 예측 생성 → 완료까지 폴링 (최대 3분) 후 output 반환 */
-    async _runPrediction(apiBase, token, input) {
-      const created = await this.options.request(
-        apiBase + '/v1/models/' + MODEL_SLUG + '/predictions',
-        'POST',
-        { input },
-        token
-      );
-      if (!created.ok) throw new Error(this._requestError(created));
-
-      let data = created.data || {};
-      if (!data.id) throw new Error(this._requestError(created));
-
-      const maxWait = 180000;
-      const start = Date.now();
-      while (data.status !== 'succeeded') {
-        if (data.status === 'failed' || data.status === 'canceled') {
-          throw new Error(data.error || '상품명 생성 실패 (' + data.status + ')');
-        }
-        if (Date.now() - start > maxWait) throw new Error('생성 시간이 초과되었습니다. (3분)');
-
-        await new Promise((r) => setTimeout(r, 1500));
-        const res = await this.options.request(apiBase + '/v1/predictions/' + data.id, 'GET', null, token);
-        data = res.data || {};
-      }
-      return data.output;
-    }
-
-    /** Replicate 에러 응답 → 한국어 메시지 */
-    _requestError(result) {
-      const data = (result && result.data) || {};
-      return (
-        (data.detail && typeof data.detail === 'string' && data.detail) ||
-        data.error ||
-        'Replicate 요청 실패 (' + ((result && result.status) || '알 수 없음') + ')'
-      );
-    }
-
-    /** output(문자열 또는 배열) → 텍스트 */
-    _extractText(output) {
-      if (typeof output === 'string') return output;
-      if (Array.isArray(output)) {
-        return output
-          .map((part) => {
-            if (typeof part === 'string') return part;
-            if (part && typeof part === 'object') return part.output || part.text || part.content || '';
-            return '';
-          })
-          .join('');
-      }
-      return output ? String(output) : '';
     }
 
     /** 모델 출력 텍스트 → 상품명 후보 배열 (번호/기호 접두어 제거, 최대 5개) */
