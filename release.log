@@ -1,0 +1,26 @@
+
+> ai-image-maker@1.0.0 release:win
+> electron-builder --publish always --win
+
+  ??electron-builder  version=25.1.8 os=10.0.19045
+  ??loaded configuration  file=package.json ("build" field)
+  ??executing @electron/rebuild  electronVersion=33.4.11 arch=x64 buildFromSource=false appDir=./
+  ??installing native dependencies  arch=x64
+  ??completed installing native dependencies
+  ??packaging       platform=win32 arch=x64 electron=33.4.11 appOutDir=dist\win-unpacked
+  ??updating asar integrity executable resource  executablePath=dist\win-unpacked\AI Image Maker.exe
+  ??default Electron icon is used  reason=application icon is not set
+  ??signing with signtool.exe  path=dist\win-unpacked\AI Image Maker.exe
+  ??no signing info identified, signing is skipped  signHook=false cscInfo=null
+  ??building        target=nsis file=dist\AI Image Maker Setup 1.0.0.exe archs=x64 oneClick=false perMachine=false
+  ??signing with signtool.exe  path=dist\win-unpacked\resources\elevate.exe
+  ??no signing info identified, signing is skipped  signHook=false cscInfo=null
+  ??signing with signtool.exe  path=dist\__uninstaller-nsis-ai-image-maker.exe
+  ??no signing info identified, signing is skipped  signHook=false cscInfo=null
+  ??signing with signtool.exe  path=dist\AI Image Maker Setup 1.0.0.exe
+  ??no signing info identified, signing is skipped  signHook=false cscInfo=null
+  ??building block map  blockMapFile=dist\AI Image Maker Setup 1.0.0.exe.blockmap
+  ??publishing      publisher=Github (owner: karzborn-create, project: ai-image-maker, version: 1.0.0)
+  ??uploading       file=AI-Image-Maker-Setup-1.0.0.exe.blockmap provider=github
+  ??uploading       file=AI-Image-Maker-Setup-1.0.0.exe provider=github
+  ??creating GitHub release  reason=release doesn't exist tag=v1.0.0 version=1.0.0
