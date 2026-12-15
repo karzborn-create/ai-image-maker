@@ -75,6 +75,28 @@ Replicate API를 활용하여 쇼핑몰용 이미지를 쉽고 빠르게 제작�
 - 사용자가 요청하기 전까지 Electron 관련 설정 및 빌드 작업을 진행하지 않는다.
 - 초기 개발은 일반 웹 환경에서 실행 가능한 구조로 진행한다.
 
+## 7. Auto Release (개발 완료 시 자동 업데이트 배포)
+
+기능 개발·수정이 완료되고 검증까지 끝나면, 사용자가 따로 요청하지 않아도 새 버전을 GitHub Releases에 배포한다.
+
+배포 절차 (순서 고정):
+1. `package.json`의 `version`을 patch 버전으로 올린다 (예: 1.0.1 → 1.0.2).
+2. `npm install --package-lock-only`로 `package-lock.json`의 버전을 동기화한다.
+3. `git add -A` → `git commit` → `git push` (원격: karzborn-create/ai-image-maker).
+4. `npm run release:win` 실행 → electron-builder가 NSIS 설치본을 빌드하고 GitHub Release(v{version})를 자동 게시한다.
+5. GitHub MCP(`list_releases` / `get_latest_release`)로 결과를 검증한다:
+   - draft / prerelease 아님
+   - 자산 `AI-Image-Maker-Setup-{version}.exe`, `.blockmap`, `latest.yml` 이 모두 업로드됨
+6. 사용자에게 새 버전 번호와 최신 설치 링크를 보고한다.
+
+배포 규칙:
+- GitHub Release "게시"는 MCP 툴로 불가능하다(MCP에는 release 생성 툴이 없음).
+  → 실제 배포는 `npm run release:win`(GH_TOKEN 사용), MCP는 결과 검증에만 사용한다.
+- 같은 버전은 재게시할 수 없다 → 배포할 때마다 반드시 버전을 올린다.
+- `build.publish.releaseType: "release"` 를 유지한다 (draft로 올라가면 자동 업데이트가 감지하지 못함).
+- 배포 제외 대상: 문서·규칙 파일만 수정한 경우, 실행 확인이 안 된 미완성 작업, 사용자가 배포 보류를 지시한 경우.
+- 배포 실패 시: 원인을 보고하고, 버전이 이미 커밋됐다면 다음 patch 버전으로 재시도한다.
+
 ------------------------------------
 
 # Language & Initialization Specification
