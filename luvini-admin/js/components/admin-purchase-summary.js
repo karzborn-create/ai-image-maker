@@ -46,19 +46,25 @@
     return fallback();
   }
 
-  /** 컬러 한 줄 — 오늘 픽업 교환건이 있으면 수량 옆에 '교환 픽업' 을 함께 표시 */
+  /** 컬러 한 줄 — 오늘 픽업 · 교환대기중 교환건이 있으면 수량 옆에 함께 표시 */
   function colorMarkup(color) {
     const name = '<span>' + escapeHtml(color.color) + '</span>';
+    const pickupQty = color.pickupQty || 0;
+    const waitQty = color.waitQty || 0;
 
-    if (!color.pickupQty) return name + '<b>' + color.qty + '장</b>';
+    if (!pickupQty && !waitQty) return name + '<b>' + color.qty + '장</b>';
 
     if (!color.orderQty) {
       return name + '<b>' + color.qty + '장</b>' +
-        '<em class="lu-summary__pickup">교환 픽업</em>';
+        '<em class="lu-summary__pickup">' + (waitQty ? '교환대기중이라 제외' : '교환 픽업') + '</em>';
     }
 
+    const marks = [];
+    if (pickupQty) marks.push('+ 교환 ' + pickupQty + '장픽업');
+    if (waitQty) marks.push('+ 교환대기중 ' + waitQty + '장 제외');
+
     return name + '<b>' + color.orderQty + '장</b>' +
-      '<em class="lu-summary__pickup">+ 교환 ' + color.pickupQty + '장픽업</em>';
+      '<em class="lu-summary__pickup">' + marks.join(' ') + '</em>';
   }
 
   /** 목록에서는 요약만 표시 (전체 메모는 교환 탭에서 확인) */
@@ -99,8 +105,9 @@
     return Math.floor((DateUtil.parse(todayKey) - DateUtil.parse(key)) / 86400000);
   }
 
-  /** 상품 1개 블록 — 상품 · 거래처 · 도매상품명 + 옵션별 줄 (수량 · 지연 · 메모) */
-  function pickupGroupMarkup(group, todayKey) {
+  /** 상품 1개 블록 — 상품 · 거래처 · 도매상품명 + 옵션별 줄 (수량 · 지연/교환일 · 메모) */
+  function pickupGroupMarkup(group, todayKey, waiting) {
+    const DateUtil = window.LuviniAdmin.DateUtil;
     const totalQuantity = group.options.reduce(function (sum, row) {
       return sum + (Number(row.quantity) || 0);
     }, 0);
@@ -110,13 +117,20 @@
         ? pickupDelayDays(row.pickupDate, todayKey)
         : 0;
 
+      /* 교환대기중 섹션은 픽업 지연 대신 교환 가는날을 표시 */
+      const badge = waiting
+        ? (row.exchangeDate
+          ? '<span class="lu-pickup-panel__date">' + escapeHtml(DateUtil.formatExchangeDay(row.exchangeDate)) + '</span>'
+          : '')
+        : (delay ? '<span class="lu-today__late">' + delay + '일 지연</span>' : '');
+
       return (
         '<li class="lu-pickup-panel__option">' +
           '<p class="lu-pickup-panel__option-line">' +
             '<span class="lu-pickup-panel__branch" aria-hidden="true">ㄴ</span>' +
             '<span class="lu-pickup-panel__opt">' + escapeHtml(row.option || '옵션 없음') + '</span>' +
             '<span class="lu-pickup-panel__qty">' + (row.quantity || 0) + '개</span>' +
-            (delay ? '<span class="lu-today__late">' + delay + '일 지연</span>' : '') +
+            badge +
           '</p>' +
           (row.memo
             ? '<p class="lu-pickup-panel__memo">' + escapeHtml(truncate(row.memo, 60)) + '</p>'
@@ -155,7 +169,8 @@
       const Service = window.LuviniAdmin.PurchaseOrderService;
       const todayKey = window.LuviniAdmin.DateUtil.toKey(new Date());
       const pickupIndex = Service.buildPickupIndex(exchanges, todayKey);
-      const summary = Service.buildVendorSummary(rows, pickupIndex);
+      const waitingIndex = Service.buildWaitingIndex(exchanges, todayKey);
+      const summary = Service.buildVendorSummary(rows, pickupIndex, waitingIndex);
 
       /* 오늘 발주 주문이 없는 교환 픽업건도 복사 텍스트에 표시 */
       Service.appendMissingPickups(summary, exchanges, todayKey);
@@ -164,13 +179,17 @@
 
       this.rootEl = document.createElement('div');
       this.rootEl.className = 'lu-modal';
-      this.rootEl.innerHTML = this._template(summary, Service.pickPickupRows(exchanges, todayKey));
+      this.rootEl.innerHTML = this._template(
+        summary,
+        Service.pickPickupRows(exchanges, todayKey),
+        Service.pickWaitingRows(exchanges, todayKey)
+      );
       container.appendChild(this.rootEl);
 
       this._bindEvents();
     }
 
-    _template(summary, pickups) {
+    _template(summary, pickups, waitings) {
       const body = summary.length
         ? summary.map(function (vendor) {
             const products = vendor.products.map(function (product) {
@@ -191,10 +210,11 @@
         '<div class="lu-modal__dialog lu-summary-dialog" role="dialog" aria-modal="true" aria-label="발주정보">' +
           '<h2 class="lu-modal__title">발주정보</h2>' +
           '<p class="lu-modal__message">거래처별로 발주할 도매상품 · 컬러 · 총 수량입니다. ' +
-            '재고로 처리되는 (킵) 건은 제외되며, 오늘 픽업 예정인 교환건은 수량 옆에 표시됩니다.</p>' +
+            '재고로 처리되는 (킵) 건은 제외되며, 오늘 픽업 예정이거나 교환 가는날이 된 교환대기중 건은 ' +
+            '수량에서 차감되어 수량 옆에 표시됩니다.</p>' +
           '<div class="lu-summary__layout">' +
             '<div class="lu-summary" id="lu-summary-body">' + body + '</div>' +
-            this._pickupTemplate(pickups || []) +
+            this._pickupTemplate(pickups || [], waitings || []) +
           '</div>' +
           '<p class="lu-form__error" hidden></p>' +
           '<div class="lu-modal__actions">' +
@@ -206,11 +226,13 @@
       );
     }
 
-    /** 오른쪽 확인용 — 오늘 픽업 교환 일정 (교환 탭 '오늘 픽업' 과 동일 범위) */
-    _pickupTemplate(pickups) {
+    /** 오른쪽 확인용 — 오늘 픽업 교환 일정 + 교환대기중(교환 가는날 도래) 교환 일정 */
+    _pickupTemplate(pickups, waitings) {
       const DateUtil = window.LuviniAdmin.DateUtil;
       const todayKey = DateUtil.toKey(new Date());
       const groups = groupPickups(pickups);
+      const waitingList = waitings || [];
+      const waitGroups = groupPickups(waitingList);
 
       const body = groups.length
         ? groups.map(function (group) { return pickupGroupMarkup(group, todayKey); }).join('')
@@ -219,8 +241,15 @@
             '오늘 픽업 예정인 교환건이 없습니다.' +
           '</p>';
 
+      const waitBody = waitGroups.length
+        ? waitGroups.map(function (group) { return pickupGroupMarkup(group, todayKey, true); }).join('')
+        : '<p class="lu-pickup-panel__empty">' +
+            '<i class="fa-solid fa-rotate-right" aria-hidden="true"></i>' +
+            '교환 가는날이 도래한 교환대기중 건이 없습니다.' +
+          '</p>';
+
       return (
-        '<aside class="lu-pickup-panel" aria-label="오늘 픽업 교환 일정">' +
+        '<aside class="lu-pickup-panel" aria-label="오늘 픽업 · 교환대기중 교환 일정">' +
           '<div class="lu-pickup-panel__head">' +
             '<p class="lu-pickup-panel__title">' +
               '<i class="fa-solid fa-box-open" aria-hidden="true"></i> 오늘 픽업' +
@@ -232,6 +261,16 @@
             '</span>' +
           '</div>' +
           '<div class="lu-pickup-panel__groups">' + body + '</div>' +
+          '<div class="lu-pickup-panel__head lu-pickup-panel__head--waiting">' +
+            '<p class="lu-pickup-panel__title">' +
+              '<i class="fa-solid fa-rotate-right" aria-hidden="true"></i> 교환대기중' +
+              '<span class="lu-pickup-panel__date">교환 가는날 도래</span>' +
+            '</p>' +
+            '<span class="lu-pickup-panel__count">' +
+              (waitingList.length ? waitingList.length + '건 · ' + waitGroups.length + '상품' : '0건') +
+            '</span>' +
+          '</div>' +
+          '<div class="lu-pickup-panel__groups">' + waitBody + '</div>' +
         '</aside>'
       );
     }

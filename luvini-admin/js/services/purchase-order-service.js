@@ -663,6 +663,33 @@
   }
 
   /**
+   * 교환 가는날이 오늘이거나 지난 '교환대기중' 교환건을 "도매상품명|컬러" 키로 수량 합산합니다.
+   * 아직 픽업 전(픽업날이 없거나 오늘 이후)인 건만 대상으로 하며,
+   * 교환완료(done) 건과 오늘 픽업 인덱스에 이미 잡힌 건은 제외합니다. (중복 차감 방지)
+   * @param {Array} exchanges AdminRepository.getExchange().rows
+   * @param {string} todayKey 'YYYY-MM-DD'
+   * @returns {Object} 예: { '크롭라운드니트|아이보리': 2 }
+   */
+  function buildWaitingIndex(exchanges, todayKey) {
+    const index = {};
+
+    (exchanges || []).forEach(function (row) {
+      if (row.status === 'done') return;
+      if (row.pickupDate && row.pickupDate <= todayKey) return;   /* 오늘 픽업 인덱스에서 이미 차감 */
+      if (!row.exchangeDate || row.exchangeDate > todayKey) return;
+
+      const qty = Math.max(0, Math.floor(Number(row.quantity) || 0));
+      if (!qty) return;
+
+      const key = normalize(row.wholesaleName) + '|' + normalize(optionColor(row.option));
+
+      index[key] = (index[key] || 0) + qty;
+    });
+
+    return index;
+  }
+
+  /**
    * 발주정보 팝업 오른쪽 확인용 — 교환 탭 '오늘 픽업' 과 동일한 대상 (오늘 픽업 → 픽업 지연)
    * 교환완료(done) 건은 제외합니다.
    * @param {Array} exchanges AdminRepository.getExchange().rows
@@ -683,17 +710,34 @@
     return today.concat(overdue);
   }
 
+  /**
+   * 발주정보 팝업 오른쪽 '교환대기중' 확인용 — 교환 가는날이 오늘이거나 지났고 아직 픽업 전인 건
+   * (buildWaitingIndex 와 동일한 대상 · 교환완료 건과 오늘 픽업 인덱스에 잡힌 건은 제외)
+   * @param {Array} exchanges AdminRepository.getExchange().rows
+   * @param {string} todayKey 'YYYY-MM-DD'
+   * @returns {Array}
+   */
+  function pickWaitingRows(exchanges, todayKey) {
+    return (exchanges || []).filter(function (row) {
+      if (row.status === 'done') return false;
+      if (row.pickupDate && row.pickupDate <= todayKey) return false;   /* 오늘 픽업 패널에 이미 표시 */
+      return !!row.exchangeDate && row.exchangeDate <= todayKey;
+    });
+  }
+
   /* ---------- 6. 거래처별 발주 요약 (거래처 → 도매상품명 → 컬러별 총 수량) ---------- */
 
   /**
    * @param {Array<{values: Object, color?: string}>} rows
    * @param {Object} [pickupIndex] buildPickupIndex 결과 (오늘 픽업 교환건 수량)
-   * @returns {Array<{vendor: string, products: Array<{name: string, colors: Array<{color: string, qty: number, pickupQty: number, orderQty: number}>}>}>}
+   * @param {Object} [waitingIndex] buildWaitingIndex 결과 (교환대기중 교환건 수량)
+   * @returns {Array<{vendor: string, products: Array<{name: string, colors: Array<{color: string, qty: number, pickupQty: number, waitQty: number, orderQty: number}>}>}>}
    */
-  function buildVendorSummary(rows, pickupIndex) {
+  function buildVendorSummary(rows, pickupIndex, waitingIndex) {
     const vendorOrder = [];
     const vendors = {};
     const pickupLeft = Object.assign({}, pickupIndex || {});
+    const waitingLeft = Object.assign({}, waitingIndex || {});
 
     (rows || []).forEach(function (row) {
       const values = row.values || {};
@@ -748,7 +792,18 @@
               /* 같은 상품이 여러 거래처에 있어도 픽업 수량이 중복 반영되지 않도록 차감 */
               pickupLeft[key] = available - pickupQty;
 
-              return { color: color, qty: qty, pickupQty: pickupQty, orderQty: qty - pickupQty };
+              /* 오늘 픽업 차감 후 남은 수량에서 교환대기중(교환 가는날 도래) 수량을 차감 */
+              const waiting = waitingLeft[key] || 0;
+              const waitQty = Math.min(qty - pickupQty, waiting);
+              waitingLeft[key] = waiting - waitQty;
+
+              return {
+                color: color,
+                qty: qty,
+                pickupQty: pickupQty,
+                waitQty: waitQty,
+                orderQty: qty - pickupQty - waitQty
+              };
             })
           };
         })
@@ -835,12 +890,22 @@
   const PRODUCT_DIVIDER = '──────────';
   const VENDOR_DIVIDER = '─────────────────────────────';
 
-  /** 발주정보 한 줄 문구 — 오늘 픽업 교환건이 있으면 발주 수량과 나눠 표시 */
+  /** 발주정보 한 줄 문구 — 오늘 픽업 · 교환대기중 교환건이 있으면 발주 수량과 나눠 표시 */
   function colorLineText(color) {
-    if (!color.pickupQty) return color.color + ' ' + color.qty + '장';
-    if (!color.orderQty) return color.color + ' ' + color.qty + '장 교환 픽업';
+    const pickupQty = color.pickupQty || 0;
+    const waitQty = color.waitQty || 0;
 
-    return color.color + ' ' + color.orderQty + '장 + 교환 ' + color.pickupQty + '장픽업';
+    if (!pickupQty && !waitQty) return color.color + ' ' + color.qty + '장';
+
+    if (!color.orderQty) {
+      return color.color + ' ' + color.qty + '장 ' + (waitQty ? '교환대기중이라 제외' : '교환 픽업');
+    }
+
+    const extras = [];
+    if (pickupQty) extras.push('교환 ' + pickupQty + '장픽업');
+    if (waitQty) extras.push('교환대기중 ' + waitQty + '장 제외');
+
+    return color.color + ' ' + color.orderQty + '장 + ' + extras.join(' + ');
   }
 
   /**
@@ -883,7 +948,9 @@
     writeToTemplate: writeToTemplate,
     applyStockPlan: applyStockPlan,
     buildPickupIndex: buildPickupIndex,
+    buildWaitingIndex: buildWaitingIndex,
     pickPickupRows: pickPickupRows,
+    pickWaitingRows: pickWaitingRows,
     buildVendorSummary: buildVendorSummary,
     appendMissingPickups: appendMissingPickups,
     colorLineText: colorLineText,

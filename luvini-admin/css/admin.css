@@ -2306,6 +2306,13 @@ body.lu-admin-mode #content {
   border-bottom: 1px solid var(--admin-accent-border);
 }
 
+/* 오늘 픽업 아래 교환대기중 섹션 구분 */
+.lu-pickup-panel__head--waiting {
+  margin-top: var(--spacing-sm);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--admin-accent-border);
+}
+
 .lu-pickup-panel__title {
   display: flex;
   align-items: center;
