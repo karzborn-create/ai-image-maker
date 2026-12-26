@@ -4,7 +4,7 @@
    - Replicate API 요청 프록시 (CORS 없음)
    - Cloudflare R2 이미지 저장 (작업영역명/날짜/파일명 구조)
    ============================================================ */
-const { app, BrowserWindow, ipcMain, nativeImage, net } = require('electron');
+const { app, BrowserWindow, ipcMain, nativeImage, net, dialog, shell } = require('electron');
 const { autoUpdater } = require('electron-updater');
 const path = require('path');
 const fs = require('fs');
@@ -880,6 +880,70 @@ ipcMain.handle('update:download', async () => {
 ipcMain.handle('update:install', () => {
   autoUpdater.quitAndInstall();
   return { ok: true };
+});
+
+/* ---------- 발주서 파일 저장 (사용자 지정 폴더) ---------- */
+
+/** 발주서 저장 폴더 선택 창 */
+ipcMain.handle('order:pick-dir', async (event) => {
+  const win = BrowserWindow.fromWebContents(event.sender);
+  const result = await dialog.showOpenDialog(win, {
+    title: '발주서 저장 폴더 선택',
+    properties: ['openDirectory', 'createDirectory']
+  });
+
+  if (result.canceled || !result.filePaths.length) return null;
+  return result.filePaths[0];
+});
+
+/** 같은 이름이 있으면 " (1)", " (2)" … 번호를 붙인 경로 */
+function uniqueFilePath(dir, fileName) {
+  const ext = path.extname(fileName);
+  const base = path.basename(fileName, ext);
+  let candidate = path.join(dir, fileName);
+  let n = 1;
+
+  while (fs.existsSync(candidate)) {
+    candidate = path.join(dir, base + ' (' + n + ')' + ext);
+    n += 1;
+  }
+
+  return candidate;
+}
+
+/** 발주서 파일을 지정 폴더에 바로 저장 (다운로드 창 없음) */
+ipcMain.handle('order:save-file', async (_event, payload) => {
+  const dir = payload && typeof payload.dir === 'string' ? payload.dir.trim() : '';
+  const rawName = payload && typeof payload.fileName === 'string' ? payload.fileName : '';
+
+  if (!dir) return { ok: false, error: '저장 폴더가 설정되지 않았습니다.' };
+
+  /* 경로 조작 방지: 파일명은 basename만 사용하고 .xlsx로 제한 */
+  const fileName = path.basename(rawName);
+  if (!fileName || path.extname(fileName).toLowerCase() !== '.xlsx') {
+    return { ok: false, error: '저장할 파일 이름이 올바르지 않습니다.' };
+  }
+
+  if (!payload || !payload.data) return { ok: false, error: '저장할 데이터가 없습니다.' };
+
+  try {
+    if (!fs.existsSync(dir)) {
+      return { ok: false, error: '저장 폴더를 찾을 수 없습니다: ' + dir };
+    }
+
+    const fullPath = uniqueFilePath(dir, fileName);
+    await fs.promises.writeFile(fullPath, Buffer.from(payload.data));
+    return { ok: true, path: fullPath, fileName: path.basename(fullPath) };
+  } catch (err) {
+    return { ok: false, error: (err && err.message) || String(err) };
+  }
+});
+
+/** 저장한 파일이 있는 폴더를 열고 해당 파일을 선택 표시 */
+ipcMain.handle('order:reveal', (_event, filePath) => {
+  if (!filePath || typeof filePath !== 'string') return false;
+  shell.showItemInFolder(filePath);
+  return true;
 });
 
 app.whenReady().then(() => {

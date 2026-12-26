@@ -11,6 +11,7 @@
   const TEMPLATE_KEY = 'luvini-admin-purchase-order-template';
   const SETTINGS_KEY = 'luvini-admin-purchase-order-settings';
   const COL_WIDTHS_KEY = 'luvini-admin-purchase-order-col-widths';
+  const SAVE_DIR_KEY = 'luvini-admin-purchase-order-save-dir';
 
   const EMPTY_SETTINGS = {
     senderName: '',
@@ -105,6 +106,29 @@
     }
   }
 
+  /* ---------- 발주서 저장 폴더 (사용자 지정) ---------- */
+
+  function getSaveDir() {
+    try {
+      return localStorage.getItem(SAVE_DIR_KEY) || '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function saveSaveDir(dir) {
+    const value = dir ? String(dir) : '';
+
+    try {
+      if (value) localStorage.setItem(SAVE_DIR_KEY, value);
+      else localStorage.removeItem(SAVE_DIR_KEY);
+    } catch (e) {
+      /* 저장 실패는 무시 */
+    }
+
+    return value;
+  }
+
   window.LuviniAdmin.PurchaseOrderStore = {
     getTemplate: getTemplate,
     getTemplateInfo: getTemplateInfo,
@@ -113,6 +137,8 @@
     getSettings: getSettings,
     saveSettings: saveSettings,
     getColumnWidths: getColumnWidths,
-    saveColumnWidths: saveColumnWidths
+    saveColumnWidths: saveColumnWidths,
+    getSaveDir: getSaveDir,
+    saveSaveDir: saveSaveDir
   };
 })();

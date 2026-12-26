@@ -54,6 +54,16 @@ contextBridge.exposeInMainWorld('AppBridge', {
   /** 프롬프트 썸네일 업로드 (160px JPEG · R2 필요) */
   uploadPromptThumb: (id, dataUrl) => ipcRenderer.invoke('prompts:upload-thumb', { id, dataUrl }),
 
+  /** 발주서 저장 폴더 선택 (Electron 폴더 선택 창) */
+  pickOrderFolder: () => ipcRenderer.invoke('order:pick-dir'),
+
+  /** 발주서 파일을 지정 폴더에 저장 (다운로드 창 없음) */
+  saveOrderFile: (dir, fileName, data) =>
+    ipcRenderer.invoke('order:save-file', { dir, fileName, data }),
+
+  /** 저장한 발주서 파일을 탐색기에서 선택 표시 (폴더 열기) */
+  revealOrderFile: (filePath) => ipcRenderer.invoke('order:reveal', filePath),
+
   /** 업데이트: 현재 앱 버전 */
   getVersion: () => ipcRenderer.invoke('update:version'),
 

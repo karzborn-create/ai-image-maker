@@ -20,6 +20,18 @@
       .replace(/'/g, '&#39;');
   }
 
+  /** 로컬 기준 오늘 날짜 YYYY-MM-DD */
+  function todayLabel() {
+    const d = new Date();
+    const pad = function (n) { return String(n).padStart(2, '0'); };
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+
+  /** 발주서 다운로드 파일명 — 다운로드 시점의 날짜로 자동 생성 */
+  function buildOrderFileName() {
+    return '(' + todayLabel() + ')러비니-밤낮딜리버리 사입발송대행 요청서.xlsx';
+  }
+
   /* 발주서 표 열 (체크 · No · A~M · 매칭) — width는 기본 너비(px), 드래그로 조절 후 저장됨 */
   const COLUMNS = [
     { key: 'check', label: '', width: 40 },
@@ -47,6 +59,7 @@
       this.description = '에이블리 주문 내역을 거래처 발주서 양식으로 변환합니다.';
       this.templateInfo = null;
       this.settings = {};
+      this.saveDir = '';
       this.ableyFile = null;
       this.mountEl = null;
       this.orderRows = [];   /* 현재 표 데이터 (원본) */
@@ -59,13 +72,15 @@
     async fetch() {
       return {
         templateInfo: await Store.getTemplateInfo(),
-        settings: Store.getSettings()
+        settings: Store.getSettings(),
+        saveDir: Store.getSaveDir()
       };
     }
 
     render(data) {
       this.templateInfo = data.templateInfo;
       this.settings = data.settings;
+      this.saveDir = data.saveDir || '';
 
       return (
         window.LuviniAdmin.AdminPageHeader.render({
@@ -74,6 +89,7 @@
         }) +
         '<div class="lu-po-row">' +
           this._ableyBar() +
+          this._folderToggle() +
           this._templateToggle() +
           this._settingsToggle() +
         '</div>' +
@@ -124,6 +140,34 @@
                 '<i class="fa-solid fa-upload" aria-hidden="true"></i>파일 등록</button>' +
               '<button type="button" class="lu-btn" id="lu-po-template-clear">' +
                 '<i class="fa-solid fa-trash" aria-hidden="true"></i>해제</button>' +
+            '</div>' +
+          '</div>' +
+        '</details>'
+      );
+    }
+
+    /* ---------- 저장 폴더 (접이식) ---------- */
+
+    _folderToggle() {
+      const hint = this.saveDir || '설정 안 됨 — 기본 다운로드';
+
+      return (
+        '<details class="lu-po-toggle" id="lu-po-folder-toggle">' +
+          '<summary class="lu-po-toggle__summary">' +
+            '<i class="fa-solid fa-folder-open lu-po-toggle__icon" aria-hidden="true"></i>' +
+            '<span class="lu-po-toggle__title">저장 폴더</span>' +
+            '<span class="lu-po-toggle__hint" id="lu-po-folder-status" title="' +
+              escapeHtml(hint) + '">' + escapeHtml(hint) + '</span>' +
+            '<i class="fa-solid fa-chevron-down lu-po-toggle__arrow" aria-hidden="true"></i>' +
+          '</summary>' +
+          '<div class="lu-po-toggle__body">' +
+            '<p class="lu-po-desc">설정하면 다운로드 시 이 폴더에 자동 저장되고, 저장 후 폴더가 열립니다. ' +
+              '설정하지 않으면 브라우저 기본 다운로드로 저장됩니다.</p>' +
+            '<div class="lu-po-actions">' +
+              '<button type="button" class="lu-btn" id="lu-po-folder-pick">' +
+                '<i class="fa-solid fa-folder-open" aria-hidden="true"></i>폴더 선택</button>' +
+              '<button type="button" class="lu-btn" id="lu-po-folder-clear">' +
+                '<i class="fa-solid fa-xmark" aria-hidden="true"></i>해제</button>' +
             '</div>' +
           '</div>' +
         '</details>'
@@ -203,6 +247,7 @@
       this.templateInput = mountEl.querySelector('#lu-po-template-input');
       this.ableyInput = mountEl.querySelector('#lu-po-abley-input');
       this.templateStatusEl = mountEl.querySelector('#lu-po-template-status');
+      this.folderStatusEl = mountEl.querySelector('#lu-po-folder-status');
       this.ableyStatusEl = mountEl.querySelector('#lu-po-abley-status');
       this.noticeEl = mountEl.querySelector('#lu-po-notice');
       this.tableWrapEl = mountEl.querySelector('#lu-po-table-wrap');
@@ -218,6 +263,11 @@
       this.statKeepEl = mountEl.querySelector('#lu-po-stat-keep');
       this.statMatchedEl = mountEl.querySelector('#lu-po-stat-matched');
       this.statMissedEl = mountEl.querySelector('#lu-po-stat-missed');
+
+      mountEl.querySelector('#lu-po-folder-pick')
+        .addEventListener('click', () => this._onFolderPick());
+      mountEl.querySelector('#lu-po-folder-clear')
+        .addEventListener('click', () => this._onFolderClear());
 
       mountEl.querySelector('#lu-po-template-pick')
         .addEventListener('click', () => this.templateInput.click());
@@ -286,6 +336,37 @@
       if (!this.noticeEl) return;
       this.noticeEl.textContent = '';
       this.noticeEl.hidden = true;
+    }
+
+    _renderFolderStatus() {
+      if (!this.folderStatusEl) return;
+      const hint = this.saveDir || '설정 안 됨 — 기본 다운로드';
+      this.folderStatusEl.textContent = hint;
+      this.folderStatusEl.title = hint;
+    }
+
+    async _onFolderPick() {
+      const bridge = window.AppBridge;
+      if (!bridge || !bridge.pickOrderFolder) {
+        this._notice('저장 폴더는 데스크톱 앱에서만 설정할 수 있습니다.');
+        return;
+      }
+
+      try {
+        const dir = await bridge.pickOrderFolder();
+        if (!dir) return;
+        this.saveDir = Store.saveSaveDir(dir);
+        this._renderFolderStatus();
+        this._clearNotice();
+      } catch (error) {
+        this._notice('저장 폴더를 설정하지 못했습니다: ' + ((error && error.message) || ''));
+      }
+    }
+
+    _onFolderClear() {
+      this.saveDir = '';
+      Store.saveSaveDir('');
+      this._renderFolderStatus();
     }
 
     async _onTemplatePicked() {
@@ -1023,8 +1104,26 @@
         if (!template) throw new Error('등록된 발주서 파일을 불러올 수 없습니다.');
 
         const blob = await Service.writeToTemplate(template.buffer, rows);
-        this._saveBlob(blob, template.name);
-        this._clearNotice();
+        const fileName = buildOrderFileName();
+        const bridge = window.AppBridge;
+
+        if (this.saveDir && bridge && bridge.saveOrderFile) {
+          /* 지정 폴더에 바로 저장 → 저장된 파일이 보이도록 폴더 열기 */
+          const bytes = new Uint8Array(await blob.arrayBuffer());
+          const saved = await bridge.saveOrderFile(this.saveDir, fileName, bytes);
+          if (!saved || !saved.ok) {
+            throw new Error((saved && saved.error) || '파일을 저장하지 못했습니다.');
+          }
+          if (bridge.revealOrderFile) await bridge.revealOrderFile(saved.path);
+          this._clearNotice();
+          window.LuviniAdmin.AdminToast.show('저장 완료', {
+            container: this.mountEl.closest('.lu-admin'),
+            detail: saved.path
+          });
+        } else {
+          this._saveBlob(blob, fileName);
+          this._clearNotice();
+        }
       } catch (error) {
         this._notice('다운로드에 실패했습니다: ' + ((error && error.message) || ''));
         throw error;

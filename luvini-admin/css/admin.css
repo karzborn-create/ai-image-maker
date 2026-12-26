@@ -3356,4 +3356,70 @@ body.lu-admin-mode #content {
   color: var(--admin-status-open);
 }
 
+/* ============================================================
+   토스트 메시지 (저장 완료 등 — 자동으로 사라지는 알림)
+   ============================================================ */
+.lu-toast {
+  position: fixed;
+  left: 50%;
+  top: 28px;
+  z-index: 400;                      /* 모달(300) 위에 표시 */
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: min(560px, calc(100vw - 48px));
+  padding: 12px 18px;
+  border: 1px solid var(--admin-accent-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  transform: translateX(-50%);
+  animation: lu-toast-in 0.22s ease-out;
+  pointer-events: none;
+}
+
+.lu-toast.is-leaving {
+  opacity: 0;
+  transform: translate(-50%, -6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.lu-toast__icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-size: 15px;
+  color: var(--admin-accent);
+}
+
+.lu-toast__body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.lu-toast__message {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lu-toast__detail {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+@keyframes lu-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
 
