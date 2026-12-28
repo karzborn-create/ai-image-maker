@@ -2215,6 +2215,37 @@ body.lu-admin-mode #content {
   max-width: 980px;
 }
 
+.lu-summary__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.lu-summary__head .lu-modal__title {
+  margin-bottom: 0;
+}
+
+.lu-summary__vendor-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--admin-accent);
+  background: var(--admin-accent-soft);
+  border: 1px solid var(--admin-accent-border);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.lu-summary__vendor-count b {
+  font-weight: 700;
+}
+
 .lu-summary {
   max-height: 46vh;
   overflow-y: auto;

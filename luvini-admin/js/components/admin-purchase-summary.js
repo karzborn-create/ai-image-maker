@@ -190,6 +190,7 @@
     }
 
     _template(summary, pickups, waitings) {
+      const vendorCount = summary.length;
       const body = summary.length
         ? summary.map(function (vendor) {
             const products = vendor.products.map(function (product) {
@@ -207,8 +208,14 @@
         : '<p class="lu-summary__empty">발주할 데이터가 없습니다.</p>';
 
       return (
-        '<div class="lu-modal__dialog lu-summary-dialog" role="dialog" aria-modal="true" aria-label="발주정보">' +
-          '<h2 class="lu-modal__title">발주정보</h2>' +
+        '<div class="lu-modal__dialog lu-summary-dialog" role="dialog" aria-modal="true" aria-label="발주정보 — 총 주문해야 할 거래처 ' + vendorCount + '곳">' +
+          '<div class="lu-summary__head">' +
+            '<h2 class="lu-modal__title">발주정보</h2>' +
+            '<p class="lu-summary__vendor-count">' +
+              '<i class="fa-solid fa-store" aria-hidden="true"></i>' +
+              '총 주문해야 할 거래처 <b>' + vendorCount + '</b>곳' +
+            '</p>' +
+          '</div>' +
           '<p class="lu-modal__message">거래처별로 발주할 도매상품 · 컬러 · 총 수량입니다. ' +
             '재고로 처리되는 (킵) 건은 제외되며, 오늘 픽업 예정이거나 교환 가는날이 된 교환대기중 건은 ' +
             '수량에서 차감되어 수량 옆에 표시됩니다.</p>' +
